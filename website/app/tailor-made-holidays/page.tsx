@@ -3,6 +3,7 @@ import Link from 'next/link';
 import SiteHeader from '../../components/site-header';
 import SiteFooter from '../../components/site-footer';
 import { bangkokPhuket, cambodiaTwinCentre, vietnamTwinCentre, laosTwinCentre, singaporeBatamJohor, mumbaiWinterSunshine } from '../../lib/trip-ideas';
+import { malaysiaThreeStop } from '../../lib/malaysia-trip';
 import styles from './holidays.module.css';
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: '/tailor-made-holidays' },
 };
 
-const journeys = [mumbaiWinterSunshine, singaporeBatamJohor, bangkokPhuket, cambodiaTwinCentre, vietnamTwinCentre, laosTwinCentre];
+const journeys = [mumbaiWinterSunshine, singaporeBatamJohor, malaysiaThreeStop, bangkokPhuket, cambodiaTwinCentre, vietnamTwinCentre, laosTwinCentre];
 
 export default function TailorMadeHolidays() {
   return <><SiteHeader/><main id="main" className={styles.page}>
