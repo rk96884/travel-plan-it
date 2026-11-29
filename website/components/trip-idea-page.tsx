@@ -5,6 +5,7 @@ import HolidayDetails from './holiday-details';
 import ThreeCountryOptions from './three-country-options';
 import TrackedEnquiryLink from './tracked-enquiry-link';
 import MumbaiOptions from './mumbai-options';
+import MalaysiaOptions from './malaysia-options';
 
 function TripPhoto({ image, className = '' }: { image: TripIdea['hero']; className?: string }) {
   return <figure className={`${styles.photo} ${className}`}>
@@ -16,6 +17,7 @@ function TripPhoto({ image, className = '' }: { image: TripIdea['hero']; classNa
 }
 
 const destinationGuidance: Record<string, { heading: string; detail: string; relatedHref: string; relatedLabel: string }> = {
+  Malaysia: { heading: 'A tailor-made Malaysia holiday, from city to highlands and island', detail: 'Combine Kuala Lumpur’s landmark sights with the cooler mountain setting of Genting Highlands, then slow the pace in Langkawi. The hotel choices, optional experiences and pace can all be tailored to your plans.', relatedHref: '/inspiration/singapore-batam-johor-three-country/', relatedLabel: 'Three-country Singapore, Batam & Johor holiday' },
   India: { heading: 'A tailor-made Mumbai city and beach escape', detail: 'Stay on Juhu Beach and discover Mumbai at your own pace, from its historic landmarks and neighbourhood food culture to its markets, creative districts and Arabian Sea coastline. The sightseeing programme is intentionally flexible, so you can choose how much to explore and how much time to spend unwinding at the hotel.', relatedHref: '/inspiration/singapore-batam-johor-three-country/', relatedLabel: 'Three-country Singapore, Batam & Johor holiday' },
   'Singapore, Indonesia & Malaysia': { heading: 'Three countries, one tailor-made holiday', detail: 'Combine Singapore city sights, a Batam island retreat and a Johor Bahru stop with private road transfers and ferries. Every part of the trip can be adjusted to your plans.', relatedHref: '/inspiration/bangkok-phuket-twin-centre/', relatedLabel: 'Thailand twin-centre holiday' },
   Thailand: {
@@ -46,14 +48,14 @@ const destinationGuidance: Record<string, { heading: string; detail: string; rel
 
 export default function TripIdeaPage({ trip }: { trip: TripIdea }) {
   const enquiry = (tier?: string) => `/plan-my-trip/?trip=${encodeURIComponent(trip.slug)}${tier ? `&tier=${encodeURIComponent(tier)}` : ''}`;
-  return <main id="main" className={`${styles.page} ${trip.country === "India" ? styles.mumbai : trip.country === "Cambodia" || trip.country === "Vietnam" || trip.country === "Laos" ? styles.cambodia : styles.thailand}`}>
-    <div className={styles.breadcrumb}><Link href="/tailor-made-holidays/">← All tailor-made holidays</Link><span> / {trip.country || "Thailand"} / {trip.country === "Singapore, Indonesia & Malaysia" ? "Singapore, Batam & Johor Bahru" : trip.country === "Laos" ? "Luang Prabang & Vientiane" : trip.country === "Vietnam" ? "Hanoi & Ho Chi Minh City" : trip.country === "India" ? "Mumbai" : trip.country ? "Phnom Penh & Siem Reap" : "Bangkok & Phuket"}</span></div>
+  return <main id="main" className={`${styles.page} ${trip.country === "India" ? styles.mumbai : trip.country === "Cambodia" || trip.country === "Vietnam" || trip.country === "Laos" || trip.country === "Malaysia" ? styles.cambodia : styles.thailand}`}>
+    <div className={styles.breadcrumb}><Link href="/tailor-made-holidays/">← All tailor-made holidays</Link><span> / {trip.country || "Thailand"} / {trip.country === "Singapore, Indonesia & Malaysia" ? "Singapore, Batam & Johor Bahru" : trip.country === "Laos" ? "Luang Prabang & Vientiane" : trip.country === "Malaysia" ? "Kuala Lumpur, Genting Highlands & Langkawi" : trip.country === "Vietnam" ? "Hanoi & Ho Chi Minh City" : trip.country === "India" ? "Mumbai" : trip.country ? "Phnom Penh & Siem Reap" : "Bangkok & Phuket"}</span></div>
     <section className={styles.hero}>
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow}>{trip.eyebrow}</p>
         <h1>{trip.title}</h1>
         <p className={styles.lead}>{trip.summary}</p>
-        <div className={styles.stats}><span>{trip.duration} / {trip.nights}</span><span>{trip.country === "Singapore, Indonesia & Malaysia" ? "Three countries" : trip.country === "India" ? "City and beach escape" : "Private guided tours"}</span><span>{trip.country === "India" ? `${trip.tiers.length} package options` : "Two accommodation options"}</span></div>
+        <div className={styles.stats}><span>{trip.duration} / {trip.nights}</span><span>{trip.country === "Singapore, Indonesia & Malaysia" ? "Three countries" : trip.country === "India" ? "City and beach escape" : trip.country === "Malaysia" ? "Three destinations" : "Private guided tours"}</span><span>{trip.country === "India" ? `${trip.tiers.length} package options` : "Two accommodation options"}</span></div>
         <p className={styles.from}>From <strong>£{Math.min(...trip.tiers.map(t => t.price).filter((p): p is number => p !== null)).toLocaleString('en-GB')}</strong> <span>per person* · indicative, dates flexible</span></p>
         <TrackedEnquiryLink className={styles.button} href={enquiry()} tripSlug={trip.slug} position="hero">Enquire about this journey ↗</TrackedEnquiryLink>
         <p className={styles.fine}>*Indicative price based on two adults sharing. Indicative only; not a live or guaranteed offer. Flights, accommodation and availability require reconfirmation.</p>
@@ -103,7 +105,7 @@ export default function TripIdeaPage({ trip }: { trip: TripIdea }) {
       </article>)}</div>
       <p className={styles.fine}>*Example prices are per person based on two sharing a twin/double room, and include the proposed itinerary. Dates, availability and final prices will be confirmed in a personalised quotation.</p>
     </section>
-    {trip.country === "Singapore, Indonesia & Malaysia" ? <ThreeCountryOptions trip={trip} /> : <HolidayDetails trip={trip} />}
+    {trip.country === "Singapore, Indonesia & Malaysia" ? <ThreeCountryOptions trip={trip} /> : trip.country === "Malaysia" ? <MalaysiaOptions trip={trip} /> : <HolidayDetails trip={trip} />}
     </>}
     <section className={styles.journey} aria-labelledby="journey-heading">
       <div className={styles.sectionHead}><p className={styles.eyebrow}>YOUR JOURNEY, DAY BY DAY</p><h2 id="journey-heading">{trip.journeyTitle || "From Bangkok to the Andaman Sea."}</h2></div>

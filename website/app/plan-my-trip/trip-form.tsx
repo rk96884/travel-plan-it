@@ -58,6 +58,16 @@ type TripPrefill = {
 };
 
 const tripPrefills: Record<string, TripPrefill> = {
+  'kuala-lumpur-genting-langkawi': {
+    destination: 'Malaysia — Kuala Lumpur, Genting Highlands and Langkawi',
+    style: 'A 14-day three-stop Malaysia holiday with a private Kuala Lumpur city tour, Batu Caves stop, Genting Highlands stay and Langkawi island time',
+    duration: '14 days / 11 nights',
+    notes: 'Interested in the Malaysia three-stop itinerary. Classic Escape is £2,799pp or Luxury Escape is £4,599pp, based on two sharing. Both prices are illustrative only and subject to availability and a personalised quotation. The itinerary includes five nights in Kuala Lumpur, two in Genting Highlands, three in Langkawi and one night near KLIA.',
+    options: {
+      classic: 'Classic Escape — Wyndham Suites KLCC, Wyndham Ion Majestic Genting Highlands, Ramada by Wyndham Langkawi Marina and Aerotel KLIA (£2,799pp indicative)',
+      luxury: 'Luxury Escape — Four Seasons Hotel Kuala Lumpur, Crockfords at Resorts World Genting, The St. Regis Langkawi and Sama-Sama Hotel KL International Airport (£4,599pp indicative)',
+    },
+  },
   'mumbai-winter-sunshine': {
     destination: 'India — Mumbai winter sunshine and Juhu Beach stay',
     style: 'Mumbai city and beach escape, with a flexible choice of relaxation and optional local sightseeing',
