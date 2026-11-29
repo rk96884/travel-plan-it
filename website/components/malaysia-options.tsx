@@ -15,7 +15,18 @@ const hotelImages: Record<string, string> = {
   'Sama-Sama Hotel KL International Airport': '/images/hotels/malaysia-sama-sama-klia.webp',
 };
 
-const climates = [
+type Climate = {
+  place: string;
+  intro: string;
+  low: number[];
+  high: number[];
+  rain: number[];
+  source: string;
+  sourceLabel: string;
+  period: string;
+};
+
+const climates: Climate[] = [
   {
     place: 'Kuala Lumpur',
     intro: 'Hot and humid throughout the year, with daytime highs generally around 32–33°C. Showers and thunderstorms are possible in every month; October and November are typically among the wetter months.',
@@ -50,6 +61,46 @@ const climates = [
 
 const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const convert = (n: number, unit: 'C' | 'F') => unit === 'C' ? n : n * 9 / 5 + 32;
+
+function YearRoundClimate({ climate, unit }: { climate: Climate; unit: 'C'|'F' }) {
+  const left = 55;
+  const right = 760;
+  const top = 24;
+  const bottom = 280;
+  const toDisplay = (value: number) => convert(value, unit);
+  const domainMin = unit === 'C' ? 10 : 50;
+  const domainMax = unit === 'C' ? 40 : 105;
+  const y = (value: number) => bottom - (toDisplay(value) - domainMin) / (domainMax - domainMin) * (bottom - top);
+  const x = (index: number) => left + (right-left) * (index + .5) / 12;
+  const rainHeight = (value: number) => value / 400 * (bottom-top);
+  const average = climate.low.map((low,index) => (low + climate.high[index]) / 2);
+  const series = [
+    { name: 'Minimum', values: climate.low, color: '#1555b5' },
+    { name: 'Average', values: average, color: '#e5a10a' },
+    { name: 'Maximum', values: climate.high, color: '#c42a25' },
+  ];
+  const ticks = unit === 'C' ? [10,15,20,25,30,35,40] : [50,60,70,80,90,100];
+  return <div className={styles.climateChart}>
+    <div className={styles.chartLegend} aria-hidden="true">
+      {series.map(item => <span key={item.name}><i style={{backgroundColor:item.color}}/>{item.name} temp</span>)}
+      <span><i style={{backgroundColor:'#9dd9e8'}}/>Rainfall (mm)</span>
+    </div>
+    <svg viewBox="0 0 845 350" role="img" aria-label={`Monthly minimum, midpoint average and maximum temperature in degrees ${unit === 'C' ? 'Celsius' : 'Fahrenheit'}, with monthly rainfall in millimetres for ${climate.place}`} className={styles.climateSvg}>
+      {ticks.map(v => { const yy = bottom - (v-domainMin)/(domainMax-domainMin)*(bottom-top); return <g key={v}><line x1={left} x2={right} y1={yy} y2={yy} stroke="#d4ded9"/><text x={left-10} y={yy+4} textAnchor="end" fontSize="12" fill="#526b63">{v}°</text></g>; })}
+      {climate.rain.map((v,i) => <g key={months[i]}><rect x={x(i)-15} y={bottom-rainHeight(v)} width="30" height={rainHeight(v)} fill="#9dd9e8" opacity=".78"/><text x={x(i)} y="303" textAnchor="middle" fontSize="12" fill="#526b63">{months[i]}</text></g>)}
+      {series.map(item => <g key={item.name}><polyline points={item.values.map((v,i) => `${x(i)},${y(v)}`).join(' ')} fill="none" stroke={item.color} strokeWidth="3" strokeLinejoin="round"/>{item.values.map((v,i) => <circle key={i} cx={x(i)} cy={y(v)} r="3.5" fill={item.color}/>)}</g>)}
+      <text x="15" y="152" transform="rotate(-90 15 152)" fontSize="12" fill="#526b63">Temperature (°{unit})</text>
+      <text x="813" y="152" transform="rotate(90 813 152)" fontSize="12" textAnchor="middle" fill="#526b63">Rainfall (mm)</text>
+      {[0,100,200,300,400].map(v => <text key={v} x="770" y={bottom-rainHeight(v)+4} fontSize="11" fill="#526b63">{v}</text>)}
+    </svg>
+    <div className={styles.chartTableScroll}>
+      <table className={styles.chartTable}><caption>Monthly climate averages for {climate.place}</caption>
+        <thead><tr><th>Month</th><th>Min</th><th>Average*</th><th>Max</th><th>Rainfall</th></tr></thead>
+        <tbody>{months.map((month,i) => <tr key={month}><th>{month}</th><td>{Math.round(toDisplay(climate.low[i]))}°</td><td>{Math.round(toDisplay(average[i]))}°</td><td>{Math.round(toDisplay(climate.high[i]))}°</td><td>{Math.round(climate.rain[i])} mm</td></tr>)}</tbody>
+      </table>
+    </div>
+  </div>;
+}
 
 export default function MalaysiaOptions({ trip }: { trip: TripIdea }) {
   const [tab, setTab] = useState<'hotels'|'weather'|'experiences'>('hotels');
@@ -103,13 +154,7 @@ export default function MalaysiaOptions({ trip }: { trip: TripIdea }) {
           <button type="button" className={unit==='C'?styles.selected:''} aria-pressed={unit==='C'} onClick={()=>setUnit('C')}>°C Celsius</button>
           <button type="button" className={unit==='F'?styles.selected:''} aria-pressed={unit==='F'} onClick={()=>setUnit('F')}>°F Fahrenheit</button>
         </div>
-        <div className={styles.chartTableScroll}>
-          <table className={styles.chartTable}>
-            <caption>Monthly climate averages for {climate.place}</caption>
-            <thead><tr><th>Month</th><th>Min</th><th>Max</th><th>Rainfall</th></tr></thead>
-            <tbody>{months.map((month,index)=><tr key={month}><th>{month}</th><td>{Math.round(convert(climate.low[index],unit))}°</td><td>{Math.round(convert(climate.high[index],unit))}°</td><td>{climate.rain[index]} mm</td></tr>)}</tbody>
-          </table>
-        </div>
+        <YearRoundClimate climate={climate} unit={unit}/>
         <p className={styles.note}>Sources: <a href={climate.source} target="_blank" rel="noreferrer">{climate.sourceLabel}</a> ({climate.period}). The Genting Highlands series is modelled at resort elevation rather than a local weather-station normal; the Langkawi rainfall series uses the source's published climate dataset. Averages are indicative and not a forecast.</p>
       </>}
       {tab==='experiences' && <>
