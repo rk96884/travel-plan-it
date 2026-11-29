@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/inspiration/luang-prabang-vientiane-twin-centre`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/inspiration/hanoi-ho-chi-minh-city-twin-centre`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/inspiration/phnom-penh-siem-reap-twin-centre`, changeFrequency: 'monthly', priority: 0.9 },
+    { url: `${baseUrl}/inspiration/kuala-lumpur-genting-langkawi`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/inspiration/bangkok-phuket-twin-centre`, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/inspiration/khanom`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/inspiration/palawan`, changeFrequency: 'monthly', priority: 0.8 },
