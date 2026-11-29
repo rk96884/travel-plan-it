@@ -10,7 +10,7 @@ export const malaysiaThreeStop: TripIdea = {
   nights: '11 nights',
   introEyebrow: 'ONE JOURNEY, THREE DISTINCTIVE STAYS',
   introTitle: 'City energy. Highland air. Island time.',
-  introText: 'Begin with five nights in Kuala Lumpur, with a private city tour and time to explore at your own pace. Continue to Genting Highlands via Batu Caves for two nights in the mountains, before flying to Langkawi for three nights by the Andaman Sea. Finish with an airport hotel stay and a day trip to Port Dickson before your flight home.',
+  introText: 'Begin with five nights in Kuala Lumpur, with a private city tour and time to explore at your own pace. Continue to Genting Highlands via Batu Caves for two nights in the mountains, before flying to Langkawi for three nights by the Andaman Sea. Finish with an airport hotel stay and a day trip to Port Dickson before your flight home. The wider Greater Kuala Lumpur touring area also takes in Genting Highlands, Cyberjaya, Sepang and Port Dickson, beyond Kuala Lumpur itself.',
   journeyTitle: 'From the capital to the highlands, then the island.',
   journeyAside: 'A varied Malaysian escape: city discovery, cooler mountain scenery and time to enjoy Langkawi’s beaches and tropical landscapes.',
   hero: { src: '/images/excursions/malaysia-kuala-lumpur-city-highlights.webp', alt: 'Kuala Lumpur skyline and Petronas Twin Towers beside the park lake', credit: '', creditUrl: '' },
