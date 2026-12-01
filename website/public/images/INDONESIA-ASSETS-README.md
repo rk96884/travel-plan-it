@@ -1,6 +1,6 @@
 # Indonesia itinerary image assets
 
-Copy the contents of this ZIP into the repository's `website/public/images/` directory, preserving the folders.
+Extract the ZIP at the repository root. The archive already contains the full `website/public/images/` paths.
 
 ## Hotels
 - hotels/classic/indonesia-ibis-amsterdam-city-centre.webp
