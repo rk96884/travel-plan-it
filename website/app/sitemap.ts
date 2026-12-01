@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   {url:`${baseUrl}/travel-advice/how-we-find-flights`,changeFrequency:'monthly',priority:0.7},
   {url:`${baseUrl}/travel-advice/hand-luggage-guide`,changeFrequency:'monthly',priority:0.8},
   {url:`${baseUrl}/travel-advice/long-haul-flight-tips`,changeFrequency:'monthly',priority:0.8},
+  {url:`${baseUrl}/travel-advice/asia-visa-requirements`,changeFrequency:'monthly',priority:0.8},
   {url:`${baseUrl}/why-us`,changeFrequency:'monthly',priority:0.8},
   {url:`${baseUrl}/press`,changeFrequency:'monthly',priority:0.7},
   {url:`${baseUrl}/tailor-made-holidays`,changeFrequency:'monthly',priority:0.9},
