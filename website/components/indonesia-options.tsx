@@ -13,35 +13,73 @@ const hotelImages: Record<string,string> = {
   'Hotel Indigo Bali Seminyak Beach': '/images/hotels/indonesia-hotel-indigo-bali-seminyak.webp',
 };
 
-type Climate = { place:string; intro:string; mean:number[]; rain:number[]; source:string; sourceLabel:string; period:string };
+type Climate = { place:string; intro:string; mean:number[]; low:number[]; high:number[]; rain:number[]; source:string; sourceLabel:string; period:string };
 const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const climates: Climate[] = [
-  { place:'Amsterdam', intro:'A temperate maritime climate with cool winters, mild springs and generally warm—not hot—summers. Rain is possible throughout the year; July and August are typically the warmest months.', mean:[3.8,4.1,6.5,9.8,13.3,16.0,18.1,18.0,15.1,11.3,7.4,4.6], rain:[67,55,52,40,54,65,82,99,84,87,85,82], source:'https://timeinamsterdam.com/amsterdam-weather', sourceLabel:'KNMI / WMO climate normals, Amsterdam Schiphol', period:'1991–2020' },
-  { place:'Jakarta', intro:'Hot and humid throughout the year, with average temperatures close to 27–28°C. The wetter season is generally from November to March, while rainfall is usually lower from June to September.', mean:[26.9,26.8,27.4,27.9,28.1,27.7,27.4,27.6,27.8,28.0,27.8,27.3], rain:[149.9,156.2,92.0,81.8,42.0,46.5,52.0,30.1,27.0,53.4,69.5,94.7], source:'https://www.notamet.com/climate/WIII', sourceLabel:'NOAA GSOD climate normals, Soekarno-Hatta Airport', period:'1991–2020' },
-  { place:'Bali · Denpasar', intro:'Warm tropical conditions all year, with relatively small changes in average temperature. The drier season generally runs from May to September, while rainfall is higher from November to March.', mean:[27.8,27.8,27.7,27.8,27.3,26.8,26.2,26.1,26.5,27.4,28.0,27.9], rain:[390,313,214,135,72,48,33,14,37,84,188,308], source:'https://balitravelhandbook.com/guides/bali-weather-by-month/', sourceLabel:'BMKG climate normals: Ngurah Rai mean temperature and Denpasar rainfall', period:'1991–2020' },
+  {
+    place:'Amsterdam',
+    intro:'A temperate maritime climate with cool winters, mild springs and generally warm—not hot—summers. Rain is possible throughout the year; July and August are typically the warmest months.',
+    mean:[3.9,4.1,6.5,9.8,13.3,16.0,18.1,18.0,15.1,11.3,7.4,4.6],
+    low:[1.1,1.0,2.7,5.2,8.6,11.4,13.5,13.4,11.0,7.7,4.4,1.8],
+    high:[6.3,7.0,10.2,14.3,17.8,20.3,22.5,22.4,19.2,14.8,10.1,6.9],
+    rain:[64.3,54.1,53.3,39.8,54.0,64.8,81.3,98.4,82.6,86.0,84.4,78.9],
+    source:'https://www.notamet.com/climate/EHAM',
+    sourceLabel:'NOAA GSOD climate normals, Amsterdam Airport Schiphol',
+    period:'1991–2020'
+  },
+  {
+    place:'Jakarta',
+    intro:'Hot and humid throughout the year, with daytime highs generally around 31–33°C and warm nights. The wetter season is generally from November to March, while rainfall is usually lower from June to September.',
+    mean:[26.9,26.8,27.4,27.9,28.1,27.7,27.4,27.6,27.8,28.0,27.8,27.3],
+    low:[23.7,23.6,23.9,24.1,24.1,23.6,23.1,22.9,23.2,23.7,23.9,23.8],
+    high:[30.7,30.6,31.7,32.4,32.5,32.2,32.0,32.3,32.8,33.1,32.7,31.8],
+    rain:[149.9,156.2,92.0,81.8,42.0,46.5,52.0,30.1,27.0,53.4,69.5,94.7],
+    source:'https://www.notamet.com/climate/WIII',
+    sourceLabel:'NOAA GSOD climate normals, Soekarno-Hatta International Airport',
+    period:'1991–2020'
+  },
+  {
+    place:'Bali · Denpasar',
+    intro:'Warm tropical conditions throughout the year, with little variation in temperature. The drier season generally runs from May to September, while rainfall is higher from November to March.',
+    mean:[28.0,28.0,28.1,28.2,27.9,27.2,26.6,26.3,26.7,27.7,28.3,28.1],
+    low:[25.4,25.3,25.3,25.4,25.3,25.0,24.4,24.3,24.1,25.0,25.5,25.6],
+    high:[30.4,30.6,30.9,30.9,30.4,29.6,28.8,28.7,29.6,30.8,31.4,30.7],
+    rain:[320,264,194,107,92,60,55,22,62,118,165,254],
+    source:'https://www.notamet.com/climate/WADD',
+    sourceLabel:'NOAA GSOD temperature and WorldClim 2.1 rainfall normals, Denpasar Ngurah Rai Airport',
+    period:'1991–2020 temperature; WorldClim 2.1 rainfall baseline 1970–2000'
+  }
 ];
 
 function ClimateChart({ climate, unit }: { climate:Climate; unit:'C'|'F' }) {
   const temp = (v:number) => unit==='C' ? v : v*9/5+32;
-  const min = unit==='C' ? (climate.place==='Amsterdam' ? 0 : 20) : (climate.place==='Amsterdam' ? 30 : 65);
-  const max = unit==='C' ? (climate.place==='Amsterdam' ? 20 : 35) : (climate.place==='Amsterdam' ? 70 : 95);
+  const min = unit==='C' ? (climate.place==='Amsterdam' ? -2 : 20) : (climate.place==='Amsterdam' ? 28 : 65);
+  const max = unit==='C' ? (climate.place==='Amsterdam' ? 25 : 36) : (climate.place==='Amsterdam' ? 77 : 97);
   const x=(i:number)=>55+690*(i+.5)/12;
   const y=(v:number)=>250-(temp(v)-min)/(max-min)*205;
   const rainY=(v:number)=>250-v/400*150;
-  const path=climate.mean.map((v,i)=>`${x(i)},${y(v)}`).join(' ');
-  const ticks=climate.place==='Amsterdam' ? [0,5,10,15,20] : [20,25,30,35];
+  const series = [
+    { name:'Minimum', values:climate.low, color:'#1555b5' },
+    { name:'Average', values:climate.mean, color:'#e5a10a' },
+    { name:'Maximum', values:climate.high, color:'#c42a25' },
+  ];
+  const ticks = unit==='C'
+    ? (climate.place==='Amsterdam' ? [0,5,10,15,20,25] : [20,25,30,35])
+    : (climate.place==='Amsterdam' ? [32,41,50,59,68,77] : [68,77,86,95]);
   return <div className={styles.climateChart}>
-    <div className={styles.chartLegend}><span><i style={{background:'#c58a28'}}/>Mean temperature</span><span><i style={{background:'#9dd9e8'}}/>Rainfall (mm)</span></div>
-    <svg viewBox="0 0 820 320" role="img" aria-label={`Monthly mean temperature and rainfall for ${climate.place}`} className={styles.climateSvg}>
-      {ticks.map(v=>{const yy=250-(temp(v)-min)/(max-min)*205;return <g key={v}><line x1="55" x2="745" y1={yy} y2={yy} stroke="#d4ded9"/><text x="43" y={yy+4} textAnchor="end" fontSize="12" fill="#526b63">{v}°</text></g>})}
+    <div className={styles.chartLegend}>
+      {series.map(item=><span key={item.name}><i style={{background:item.color}}/>{item.name} temp</span>)}
+      <span><i style={{background:'#9dd9e8'}}/>Rainfall (mm)</span>
+    </div>
+    <svg viewBox="0 0 820 320" role="img" aria-label={`Monthly minimum, average and maximum temperatures in degrees ${unit==='C'?'Celsius':'Fahrenheit'}, with rainfall in millimetres for ${climate.place}`} className={styles.climateSvg}>
+      {ticks.map(v=>{const yy=250-(v-min)/(max-min)*205;return <g key={v}><line x1="55" x2="745" y1={yy} y2={yy} stroke="#d4ded9"/><text x="43" y={yy+4} textAnchor="end" fontSize="12" fill="#526b63">{v}°</text></g>})}
       {climate.rain.map((v,i)=><g key={months[i]}><rect x={x(i)-13} y={rainY(v)} width="26" height={250-rainY(v)} fill="#9dd9e8" opacity=".8"/><text x={x(i)} y="276" textAnchor="middle" fontSize="12" fill="#526b63">{months[i]}</text></g>)}
-      <polyline points={path} fill="none" stroke="#c58a28" strokeWidth="3" strokeLinejoin="round"/>
-      {climate.mean.map((v,i)=><circle key={i} cx={x(i)} cy={y(v)} r="3.5" fill="#c58a28"/>)}
-      <text x="14" y="150" transform="rotate(-90 14 150)" fontSize="12" fill="#526b63">Mean temperature (°{unit})</text>
+      {series.map(item=><g key={item.name}><polyline points={item.values.map((v,i)=>`${x(i)},${y(v)}`).join(' ')} fill="none" stroke={item.color} strokeWidth="3" strokeLinejoin="round"/>{item.values.map((v,i)=><circle key={i} cx={x(i)} cy={y(v)} r="3.5" fill={item.color}/>)}</g>)}
+      <text x="14" y="150" transform="rotate(-90 14 150)" fontSize="12" fill="#526b63">Temperature (°{unit})</text>
       <text x="790" y="150" transform="rotate(90 790 150)" textAnchor="middle" fontSize="12" fill="#526b63">Rainfall (mm)</text>
       {[0,100,200,300,400].map(v=><text key={v} x="752" y={rainY(v)+4} fontSize="11" fill="#526b63">{v}</text>)}
     </svg>
-    <div className={styles.chartTableScroll}><table className={styles.chartTable}><caption>Monthly climate averages for {climate.place}</caption><thead><tr><th>Month</th><th>Mean temperature</th><th>Rainfall</th></tr></thead><tbody>{months.map((m,i)=><tr key={m}><th>{m}</th><td>{temp(climate.mean[i]).toFixed(1)}°{unit}</td><td>{Math.round(climate.rain[i])} mm</td></tr>)}</tbody></table></div>
+    <div className={styles.chartTableScroll}><table className={styles.chartTable}><caption>Monthly climate averages for {climate.place}</caption><thead><tr><th>Month</th><th>Minimum</th><th>Average</th><th>Maximum</th><th>Rainfall</th></tr></thead><tbody>{months.map((m,i)=><tr key={m}><th>{m}</th><td>{temp(climate.low[i]).toFixed(1)}°{unit}</td><td>{temp(climate.mean[i]).toFixed(1)}°{unit}</td><td>{temp(climate.high[i]).toFixed(1)}°{unit}</td><td>{Math.round(climate.rain[i])} mm</td></tr>)}</tbody></table></div>
   </div>;
 }
 
@@ -83,12 +121,12 @@ export default function IndonesiaOptions({ trip }: { trip:TripIdea }) {
           </div>
         </>}
         {tab==='weather' && <>
-          <p className={styles.note}>Historical monthly climate averages, not a forecast. Amsterdam uses Schiphol station data; Jakarta uses Soekarno-Hatta Airport; Bali combines Ngurah Rai mean temperatures with Denpasar rainfall averages. Conditions can vary locally.</p>
+          <p className={styles.note}>Historical monthly climate averages, not a forecast. Amsterdam and Jakarta use NOAA GSOD station normals for 1991–2020. Bali uses NOAA GSOD temperature normals for Ngurah Rai and WorldClim 2.1 rainfall data (1970–2000 baseline). Conditions can vary locally.</p>
           <div className={styles.citySwitch}>{climates.map((item,i)=><button type="button" key={item.place} className={place===i?styles.selected:''} aria-pressed={place===i} onClick={()=>setPlace(i)}>{item.place}</button>)}</div>
           <h3>{climate.place} throughout the year</h3><p className={styles.weatherIntro}>{climate.intro}</p>
           <div className={styles.unitSwitch} role="group" aria-label="Temperature unit"><button type="button" className={unit==='C'?styles.selected:''} aria-pressed={unit==='C'} onClick={()=>setUnit('C')}>°C Celsius</button><button type="button" className={unit==='F'?styles.selected:''} aria-pressed={unit==='F'} onClick={()=>setUnit('F')}>°F Fahrenheit</button></div>
           <ClimateChart climate={climate} unit={unit}/>
-          <p className={styles.note}>Sources: <a href={climate.source} target="_blank" rel="noreferrer">{climate.sourceLabel}</a> ({climate.period}). The temperature and rainfall series for Bali use separately published local datasets. Averages are indicative and not a forecast.</p>
+          <p className={styles.note}>Sources: <a href={climate.source} target="_blank" rel="noreferrer">{climate.sourceLabel}</a> ({climate.period}). Minimum and maximum temperatures are monthly mean daily extremes; average temperature is the monthly mean. Bali rainfall uses a separate gridded climate dataset, as noted above. Averages are indicative and not a forecast.</p>
         </>}
         {tab==='experiences' && <>
           <p className={styles.note}>These optional ideas are not included in the example package prices unless specifically stated in your personalised quotation. Availability, tickets, guides and transport will be confirmed before booking.</p>
