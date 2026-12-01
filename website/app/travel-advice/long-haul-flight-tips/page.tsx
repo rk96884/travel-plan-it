@@ -1,0 +1,66 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import Image from 'next/image';
+import SiteHeader from '../../../components/site-header';
+import SiteFooter from '../../../components/site-footer';
+import LongHaulTools from './long-haul-tools';
+import styles from './page.module.css';
+
+export const metadata: Metadata = {
+  title: 'Long-Haul Flight Tips: Prepare, Sleep & Arrive Well | Travel Plan It',
+  description: 'Make long-haul flying more comfortable with practical advice on choosing seats, sleeping onboard, staying comfortable, managing jet lag and planning stopovers.',
+  alternates: { canonical: 'https://mytravelplanit.co.uk/travel-advice/long-haul-flight-tips' },
+  openGraph: { title: 'The Long-Haul Flight Guide: Prepare, Fly Comfortably & Arrive Ready', description: 'Practical long-haul flight advice covering comfort, sleep, jet lag, packing and stopovers.', url: 'https://mytravelplanit.co.uk/travel-advice/long-haul-flight-tips', type: 'article' },
+};
+
+const tips = [
+  ['01','Choose a seat that suits you','A window seat can offer a wall to lean against and fewer interruptions; an aisle seat makes it easier to stand and reach the overhead locker. Extra-legroom, bulkhead and exit-row seats have different conditions, so check the seat map and airline rules before paying.'],
+  ['02','Build a small comfort kit','Keep useful items close: headphones, an eye mask, earplugs, lip balm, tissues, a toothbrush and anything essential during the flight. Pack liquids in line with airport security rules.'],
+  ['03','Dress in comfortable layers','Cabin temperatures can feel different throughout a journey. Soft layers, comfortable footwear and clothes that do not restrict movement make it easier to settle in and adapt.'],
+  ['04','Give yourself a chance to rest','Settle your seat area before trying to sleep, reduce screen brightness and consider an eye mask or earplugs. If you can, time your rest around night-time at your destination.'],
+  ['05','Move when it is safe','Long periods of sitting can increase the risk of blood clots for some travellers. When the seatbelt sign is off, move around periodically and try simple ankle and calf movements while seated. Follow crew instructions.'],
+  ['06','Drink water and think about meals','Drink water regularly and consider lighter meals if that is what feels comfortable for you. Too much caffeine or alcohol can interfere with sleep and make adjusting to a new time zone more difficult.'],
+  ['07','Prepare for the time difference','A few days before travelling, consider gradually moving your bedtime towards the destination schedule. During the flight, use the destination clock to help decide when to eat, rest and stay awake.'],
+  ['08','Make the arrival day realistic','Avoid planning a packed first day after an overnight flight. Leave room to check in, eat, get some daylight and settle into the local time zone. A long daytime sleep can make it harder to sleep that night.'],
+];
+const faqs = [
+  {q:'How can I make a long-haul flight more comfortable?',a:'Choose a seat that suits how you travel, wear comfortable layers, keep essentials within reach, drink water and move around when it is safe. An eye mask, earplugs or headphones and a small comfort kit can also help.'},
+  {q:'What should I wear on a long-haul flight?',a:'Choose loose, comfortable clothing in breathable layers so you can adapt to changing cabin temperatures. Comfortable footwear is useful, particularly if your feet swell or you plan to walk around the cabin.'},
+  {q:'How do I sleep on a long-haul flight?',a:'Try to align your rest with the night-time at your destination, reduce light and noise, and use an eye mask or earplugs if helpful. Avoid relying on alcohol or unprescribed sleep medication.'},
+  {q:'How do I reduce jet lag?',a:'Get adequate rest before departure, gradually adjust your sleep time if practical, and use your destination time zone to guide sleep and meals during the journey. After arrival, natural daylight and a consistent local sleep schedule can help your body clock adjust.'},
+  {q:'Should I get up and walk during a long flight?',a:'When it is safe and the seatbelt sign is off, periodically walk around the cabin and do simple lower-leg movements while seated. If you have personal risk factors for blood clots, ask a healthcare professional for advice before travelling.'},
+  {q:'Is a stopover better than a direct long-haul flight?',a:'It depends on the route, total journey time, connection length, airport and your preferences. A stopover can break up a long journey or add a destination, but it can also mean more transfers and a longer overall travel day.'},
+  {q:'Should I drink alcohol on a long-haul flight?',a:'Alcohol can disrupt sleep and may make jet lag harder to manage. Consider limiting it and choosing water or other non-alcoholic drinks during the journey.'},
+  {q:'When should I start adjusting to my destination time zone?',a:'If practical, begin shifting your sleep and wake times gradually in the days before departure. The direction and size of the time difference matter, so avoid treating one schedule as suitable for every journey.'},
+];
+
+export default function LongHaulFlightGuidePage() {
+  const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(({q,a})=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))};
+  return <>
+    <SiteHeader />
+    <main id="main" className={styles.page}><article>
+      <header className={styles.hero}>
+        <div className={styles.heroCopy}>
+          <nav aria-label="Breadcrumb" className={styles.breadcrumb}><Link href="/travel-planning/">Travel planning</Link><span aria-hidden="true"> / </span><span>Long-haul flight guide</span></nav>
+          <p className={styles.eyebrow}>TRAVEL SMARTER · BEFORE YOU FLY</p>
+          <h1>The long-haul flight <em>guide.</em></h1>
+          <p className={styles.lede}>A little preparation can make a big difference. From choosing your seat and getting some rest to managing jet lag and planning a stopover, here is how to make the journey work harder for you.</p>
+          <a className={styles.jump} href="#flight-tips">Explore our long-haul flight tips ↓</a>
+        </div>
+        <figure className={styles.heroImage}><Image src="/images/long-haul-flight-guide.webp" alt="Comfortable aircraft seat beside a window at sunset, with a neck pillow, headphones and travel essentials" fill sizes="(max-width: 900px) 100vw, 43vw" priority /></figure>
+      </header>
+      <div className={styles.article}>
+        <section className={styles.intro}><p className={styles.eyebrow}>THE JOURNEY IS PART OF THE HOLIDAY</p><div><h2>Arrive ready for what comes next.</h2><p>A long-haul flight can be an exciting start to a big adventure, but spending many hours in the air takes a little planning. The right seat, a few useful essentials and a realistic approach to sleep can make the experience feel more manageable.</p><p>There is no single trick that guarantees a comfortable flight or prevents jet lag. Instead, focus on the practical choices you can control before departure, during the journey and once you arrive.</p></div></section>
+        <section className={styles.section} id="flight-tips"><div className={styles.sectionHeading}><p className={styles.eyebrow}>MAKE THE HOURS COUNT</p><h2>Eight ways to make long-haul flying easier.</h2></div><div className={styles.tipGrid}>{tips.map(([n,t,d])=><article key={n}><span>{n} /</span><h3>{t}</h3><p>{d}</p></article>)}</div></section>
+        <section className={styles.section}><div className={styles.sectionHeading}><p className={styles.eyebrow}>YOUR IN-FLIGHT ESSENTIALS</p><h2>Pack a small kit for the cabin.</h2></div><p className={styles.sectionLead}>Keep the things you may need during the flight in an accessible personal item, rather than burying them in the overhead locker.</p><div className={styles.essentials}><article><h3>Comfort</h3><p>Eye mask, earplugs, headphones, neck support and a light extra layer.</p></article><article><h3>Freshen up</h3><p>Toothbrush, tissues, lip balm, moisturiser and travel-size toiletries that meet airport security rules.</p></article><article><h3>Practical essentials</h3><p>Phone, charging cable, approved power bank, travel documents and any medication you need.</p></article><article><h3>Something to enjoy</h3><p>Downloaded films, music, podcasts, a book or a simple offline activity for when you want a screen break.</p></article></div><p className={styles.note}>Check your airline's rules for portable batteries and electronic devices. For cabin bag dimensions, liquids and restricted items, see our <Link href="/travel-advice/hand-luggage-guide/">UK hand luggage guide</Link>.</p></section>
+        <section className={styles.section} id="jet-lag"><div className={styles.sectionHeading}><p className={styles.eyebrow}>CROSSING TIME ZONES</p><h2>Give your body clock a helping hand.</h2></div><p className={styles.sectionLead}>Jet lag happens when your normal body clock is out of step with the local time at your destination. It can affect sleep, energy, concentration and appetite. The best approach depends on the direction and length of your journey.</p><LongHaulTools/><div className={styles.adviceGrid}><article><h3>Before you go</h3><p>Get plenty of rest. If practical, move your bedtime and wake time gradually towards the destination schedule over the days before departure.</p></article><article><h3>During the flight</h3><p>Use the destination time as a guide for sleep and meals. Drink water, limit alcohol and avoid relying on sedatives to force sleep.</p></article><article><h3>After arrival</h3><p>Spend time outdoors during local daylight, follow a local sleep routine and avoid long daytime naps that could make it harder to sleep at night.</p></article></div></section>
+        <section className={styles.section}><div className={styles.sectionHeading}><p className={styles.eyebrow}>A DIFFERENT WAY TO TRAVEL</p><h2>Could a stopover make the journey better?</h2></div><p>For some long-haul routes, a stopover is more than a necessary connection. It can offer a chance to break up the journey, spend a night in a new city or turn one holiday into a multi-centre adventure.</p><p>The trade-off is time and complexity. Compare the total journey duration, airport transfers, connection protection, baggage arrangements and whether an overnight stay is worthwhile. A longer layover is not automatically a better one.</p><p>For more on how we assess routes and connections, read <Link href="/travel-advice/how-we-find-flights/">how we research flights for tailor-made holidays</Link>.</p></section>
+        <section className={styles.section}><div className={styles.sectionHeading}><p className={styles.eyebrow}>LOOK AFTER YOURSELF</p><h2>Movement, circulation and travel health.</h2></div><p>Being seated for a long time can increase the risk of deep vein thrombosis (DVT), particularly for people with additional risk factors. The UK Civil Aviation Authority advises moving around the cabin when possible and doing simple lower-leg exercises while seated.</p><p>If you have had a blood clot before, have recently had surgery, are pregnant, have a relevant medical condition or are concerned about your personal risk, speak to a healthcare professional before travelling. They can advise whether any additional precautions are appropriate. Do not start aspirin or other medication for a flight unless advised by a clinician.</p><p className={styles.source}>Further reading: <a href="https://www.caa.co.uk/air-passengers/about-your-trip/health-and-medical/air-travel-and-your-health/" target="_blank" rel="noreferrer">UK CAA – Air travel and your health</a> · <a href="https://www.nhs.uk/conditions/jet-lag/" target="_blank" rel="noreferrer">NHS – Jet lag</a>.</p></section>
+        <section className={styles.section}><div className={styles.sectionHeading}><p className={styles.eyebrow}>QUESTIONS WE OFTEN HEAR</p><h2>Long-haul flight questions, answered.</h2></div><div className={styles.faqs}>{faqs.map(({q,a})=><details key={q}><summary>{q}<span aria-hidden="true">+</span></summary><p>{a}</p></details>)}</div></section>
+        <aside className={styles.next}><p className={styles.eyebrow}>PLAN THE WHOLE JOURNEY</p><h2>A better holiday starts before you board.</h2><p>From choosing sensible flight routes and connection times to selecting hotels, transfers and experiences, Travel Plan It can help bring the moving parts of a tailor-made long-haul holiday together.</p><div className={styles.actions}><Link className={styles.button} href="/plan-my-trip/">Start planning your trip ↗</Link><Link className={styles.secondary} href="/travel-advice/how-we-find-flights/">How we research flights</Link></div><small>Thoughtful travel planning · Tailor-made long-haul holidays · Asia specialists</small></aside>
+      </div>
+    </article></main>
+    <SiteFooter />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}} />
+  </>;
+}
