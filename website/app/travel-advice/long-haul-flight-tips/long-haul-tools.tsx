@@ -1,2 +1,15 @@
 'use client';
-export default function LongHaulTools(){return null;}
+import {useState} from 'react';
+import styles from './page.module.css';
+const checklist=['Check your passport, travel documents and flight details','Choose a seat and review the airline’s seat conditions','Pack medication and essentials in your personal item','Download entertainment for offline use','Pack an eye mask, earplugs or headphones','Bring a refillable water bottle to fill after security','Check power bank and electronic-device rules','Allow time to rest and adjust to the destination time zone'];
+export default function LongHaulTools(){
+ const [direction,setDirection]=useState<'east'|'west'>('east');
+ const [checked,setChecked]=useState<number[]>([]);
+ return <div className={styles.tools}>
+  <div className={styles.jetLag}><h3>Which way are you travelling?</h3><p>Select the general direction of your long-haul journey for a few preparation pointers. These are general tips, not a personalised medical schedule.</p>
+   <div className={styles.directionButtons}><button type="button" aria-pressed={direction==='east'} className={direction==='east'?styles.selected:''} onClick={()=>setDirection('east')}>Travelling east</button><button type="button" aria-pressed={direction==='west'} className={direction==='west'?styles.selected:''} onClick={()=>setDirection('west')}>Travelling west</button></div>
+   {direction==='east'?<div className={styles.directionAdvice}><strong>Eastbound journeys</strong><p>Local time moves ahead. If it suits your routine, try moving bedtime and wake-up time a little earlier in the days before departure. Once there, use local daylight and evening routines to help your body clock adjust.</p></div>:<div className={styles.directionAdvice}><strong>Westbound journeys</strong><p>Local time moves behind. If practical, gradually move bedtime and wake-up time a little later before departure. After arrival, daylight and following the local schedule can help you settle into the new time zone.</p></div>}
+  </div>
+  <div className={styles.packing}><div className={styles.checkHeading}><div><p className={styles.eyebrow}>READY FOR DEPARTURE</p><h3>Your long-haul flight checklist.</h3></div><span>{checked.length}/{checklist.length}</span></div><div className={styles.progress}><span style={{width:`${checked.length/checklist.length*100}%`}}/></div><div className={styles.checkItems}>{checklist.map((item,index)=><label key={item}><input type="checkbox" checked={checked.includes(index)} onChange={event=>setChecked(current=>event.target.checked?[...current,index]:current.filter(value=>value!==index))}/>{item}</label>)}</div><div className={styles.checkActions}><button type="button" onClick={()=>window.print()}>Print checklist</button><button type="button" className={styles.reset} onClick={()=>setChecked([])}>Reset</button></div></div>
+ </div>;
+}
