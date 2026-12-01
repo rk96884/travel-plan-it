@@ -61,7 +61,7 @@ export default function HandLuggageGuidePage() {
               <a className={styles.jump} href="#airline-allowances">Compare airline cabin bag allowances ↓</a>
             </div>
             <figure className={styles.heroImage}>
-              <Image src="/images/flight-planning-guide.webp" alt="Travel planning and flight preparation" fill sizes="(max-width: 900px) 100vw, 43vw" priority />
+              <Image src="/images/hand-luggage-guide.webp" alt="Open cabin suitcase packed with travel essentials, toiletries and a UK passport" fill sizes="(max-width: 900px) 100vw, 43vw" priority />
             </figure>
           </header>
 
