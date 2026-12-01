@@ -130,7 +130,7 @@ export default function IndonesiaOptions({ trip }: { trip:TripIdea }) {
         </>}
         {tab==='experiences' && <>
           <p className={styles.note}>These optional ideas are not included in the example package prices unless specifically stated in your personalised quotation. Availability, tickets, guides and transport will be confirmed before booking.</p>
-          <div className={styles.excursions}>{(trip.optionalExperiences||[]).map(item=><article key={item.name}>{item.image&&<div className={styles.excursionVisual}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={item.image} alt={`Illustrative image representing ${item.name} in ${item.destination}`} loading="lazy"/></div>}<div className={styles.excursionBody}>{item.destination&&<span className={styles.tag}>{item.destination}</span>}<h3>{item.name}</h3><p>{item.detail}</p></div></article>)}</div>
+          <div className={styles.excursions}>{(trip.optionalExperiences||[]).map(item=><article key={item.name}>{item.image ? <div className={styles.excursionVisual}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={item.image} alt={`Illustrative image representing ${item.name} in ${item.destination}`} loading="lazy"/></div> : <div className={styles.excursionVisual}><div className={styles.excursionPlaceholder}>{item.destination}</div></div>}<div className={styles.excursionBody}>{item.destination&&<span className={styles.tag}>{item.destination}</span>}<h3>{item.name}</h3><p>{item.detail}</p></div></article>)}</div>
         </>}
       </div>
     </section>
