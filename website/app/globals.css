@@ -103,4 +103,6 @@ footer{background:#173f3a;color:#f6f2e9;padding:55px 5% 24px}.footer-top,.footer
 
 
 /* Keep the secondary navigation aligned with compact/contained page headers. */
-.site-header-contained .secondary-nav{width:100%;max-width:1008px;box-sizing:border-box;padding-left:24px;padding-right:24px}
+.site-header-contained{display:block;width:100%;max-width:1008px;box-sizing:border-box;margin:0 auto}
+.site-header-contained .site-header-inner{width:100%;max-width:none;box-sizing:border-box;padding-left:24px;padding-right:24px}
+.site-header-contained .secondary-nav{width:100%;max-width:none;box-sizing:border-box;margin:0;padding-left:24px;padding-right:24px}
