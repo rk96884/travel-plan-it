@@ -84,7 +84,7 @@ export default function HowWeFindFlightsPage() {
               <div className={styles.route} aria-label="Example multi-centre holiday route">
                 <span>London</span><b aria-hidden="true">→</b><span>Bangkok</span><b aria-hidden="true">→</b><span>Phuket</span><b aria-hidden="true">→</b><span>London</span>
               </div>
-              <p>Preparing for departure? Read our <Link href="/travel-advice/hand-luggage-guide/">UK hand luggage guide</Link> for cabin bag dimensions, liquids and restricted items.</p>
+              <p>Preparing for departure? Read our <Link href="/travel-advice/hand-luggage-guide/">UK hand luggage guide</Link> for cabin bag dimensions, liquids and restricted items. For comfort, sleep and jet lag advice, see our <Link href="/travel-advice/long-haul-flight-tips/">long-haul flight guide</Link>.</p>
               <p>This is an itinerary illustration, not a live flight offer. For example, see how a <Link href="/inspiration/bangkok-phuket-twin-centre/">Bangkok and Phuket twin-centre holiday</Link> can be shaped around city sightseeing and time on the coast. We also plan more complex combinations such as <Link href="/inspiration/singapore-batam-johor-three-country/">Singapore, Batam and Johor Bahru</Link>, where ferries, border crossings and ground transport matter alongside flights.</p>
             </section>
 
