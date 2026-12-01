@@ -61,6 +61,7 @@ export default function TravelPlanningPage() {
               <Link className={styles.textLink} href="/travel-advice/how-we-find-flights/">How we research flights</Link>
               <Link className={styles.textLink} href="/travel-advice/hand-luggage-guide/">Hand luggage guide</Link>
               <Link className={styles.textLink} href="/travel-advice/long-haul-flight-tips/">Long-haul flight tips</Link>
+              <Link className={styles.textLink} href="/travel-advice/asia-visa-requirements/">Asia visa requirements</Link>
             </div>
           </div>
           <div className={styles.heroImage}><Image src="/images/travel-planning-overwhelm.webp" alt="Traveller comparing flights, hotels, transfers and experiences across multiple browser tabs while planning a complex holiday" fill priority sizes="(max-width: 800px) 100vw, 42vw" /></div>
