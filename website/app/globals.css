@@ -100,3 +100,7 @@ footer{background:#173f3a;color:#f6f2e9;padding:55px 5% 24px}.footer-top,.footer
 }
 @media(max-width:420px){.secondary-nav-links{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.secondary-nav-group>summary span{transition:none}}
+
+
+/* Keep the secondary navigation aligned with compact/contained page headers. */
+.site-header-contained .secondary-nav{max-width:960px;padding-left:24px;padding-right:24px}
