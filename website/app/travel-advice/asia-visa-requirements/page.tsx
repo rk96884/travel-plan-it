@@ -59,7 +59,7 @@ export default function AsiaVisaRequirementsPage() {
               <p className={styles.reviewed}>Reviewed 1 December 2026 · For full British citizen passport holders travelling as visitors.</p>
               <a className={styles.jump} href="#country-guide">Explore visa requirements by country ↓</a>
             </div>
-            <figure className={styles.heroImage}><Image src="/images/asia-visa-requirements.webp" alt="British passport, travel documents and a map of Southeast Asia laid out for trip planning" fill sizes="(max-width: 900px) 100vw, 43vw" priority /></figure>
+            <figure className={styles.heroImage}><Image src="/images/asia-visa-requirements-british-passport.webp" alt="Navy British passport with gold crest beside travel documents and a map of Southeast Asia" fill sizes="(max-width: 900px) 100vw, 43vw" priority /></figure>
           </header>
 
           <div className={styles.article}>
