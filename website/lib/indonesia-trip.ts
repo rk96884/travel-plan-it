@@ -16,16 +16,20 @@ export const indonesiaJakartaBali: TripIdea = {
   hero: { src: '/images/excursions/indonesia-jakarta-city-highlights.webp', alt: 'Jakarta skyline and the National Monument at golden hour', credit: '', creditUrl: '' },
   secondImage: { src: '/images/excursions/indonesia-ubud-rice-terraces.webp', alt: 'Lush green rice terraces and tropical scenery in Ubud, Bali', credit: '', creditUrl: '' },
   tiers: [
-    { id: 'classic', label: 'Classic escape', price: 1999, hotels: [
-      { place: 'Amsterdam', name: 'ibis Amsterdam Centre', room: 'Small Double Room · room only', nights: 1 },
-      { place: 'Jakarta', name: 'Mercure Convention Center Ancol', room: 'Grand Deluxe · balcony and ocean view · breakfast', nights: 5 },
-      { place: 'Bali · Kuta', name: 'Mercure Kuta Bali', room: 'Deluxe Ocean View Double Bed · breakfast', nights: 7 },
-    ], note: 'A well-located Amsterdam stopover, a waterfront Jakarta stay and a week by the beach in Kuta.' },
-    { id: 'luxury', label: 'Luxury escape', price: 3199, hotels: [
-      { place: 'Amsterdam', name: 'Kimpton De Witt Amsterdam', room: 'King Bed Executive · breakfast', nights: 1 },
-      { place: 'Jakarta', name: 'Shangri-La Jakarta', room: 'Deluxe King Room · breakfast', nights: 5 },
-      { place: 'Bali · Seminyak', name: 'Hotel Indigo Bali Seminyak Beach', room: 'Standard Room · breakfast', nights: 7 },
-    ], note: 'An upgraded city stopover, an elegant Jakarta hotel and a stylish Seminyak beachside stay.' },
+    {
+      id: 'classic', label: 'Classic escape', price: 1999, hotels: [
+        { place: 'Amsterdam', name: 'ibis Amsterdam Centre', room: 'Small Double Room · room only', nights: 1 },
+        { place: 'Jakarta', name: 'Mercure Convention Center Ancol', room: 'Grand Deluxe · balcony and ocean view · breakfast', nights: 5 },
+        { place: 'Bali · Kuta', name: 'Mercure Kuta Bali', room: 'Deluxe Ocean View Double Bed · breakfast', nights: 7 },
+      ], note: 'A well-located Amsterdam stopover, a waterfront Jakarta stay and a week by the beach in Kuta.'
+    },
+    {
+      id: 'luxury', label: 'Luxury escape', price: 3199, hotels: [
+        { place: 'Amsterdam', name: 'Kimpton De Witt Amsterdam', room: 'King Bed Executive · breakfast', nights: 1 },
+        { place: 'Jakarta', name: 'Shangri-La Jakarta', room: 'Deluxe King Room · breakfast', nights: 5 },
+        { place: 'Bali · Seminyak', name: 'Hotel Indigo Bali Seminyak Beach', room: 'Standard Room · breakfast', nights: 7 },
+      ], note: 'An upgraded city stopover, an elegant Jakarta hotel and a stylish Seminyak beachside stay.'
+    },
   ],
   days: [
     { heading: 'DAY 1', title: 'Travel by Eurostar to Amsterdam', description: 'Depart London St Pancras International by Eurostar and arrive at Amsterdam Centraal. Walk across to your hotel, conveniently located opposite the station and close to the city centre’s canals, attractions and public transport. Stay one night; the remainder of the day is at leisure.' },
@@ -63,8 +67,8 @@ export const indonesiaJakartaBali: TripIdea = {
     { destination: 'Jakarta · Ancol', name: 'Ancol waterfront and family attractions', detail: 'Explore the waterfront recreation complex, with options such as Dunia Fantasi, SeaWorld Ancol, Atlantis Water Adventure and Ocean Dream Samudra. Attraction opening days and tickets should be checked for your travel dates.', image: '/images/excursions/indonesia-ancol-waterfront.webp' },
     { destination: 'Bali · Ubud', name: 'Ubud and its rice terraces', detail: 'Spend a day among Ubud’s green landscapes, traditional villages, art spaces and temple architecture, with a private route tailored to your interests.', image: '/images/excursions/indonesia-ubud-rice-terraces.webp' },
     { destination: 'Bali', name: 'Tanah Lot at sunset', detail: 'Visit Bali’s celebrated sea temple, set on a rocky offshore formation. The best viewpoint and access depend on tides, weather and local conditions.', image: '/images/excursions/indonesia-tanah-lot-temple.webp' },
-    { destination: 'Bali · Nusa Penida', name: 'Nusa Penida island escape', detail: 'Take a boat across to Nusa Penida for a day of dramatic coastal scenery, viewpoints and secluded bays. The route can be tailored around sea conditions and your preferred pace; boat crossings and road journeys can be bumpy, so this is best suited to travellers comfortable with a full day out.', },
-    { destination: 'Bali · Mount Batur', name: 'Mount Batur sunrise experience', detail: 'Set off before dawn with a local guide to watch the sunrise over Bali’s volcanic landscape. This early-start experience involves walking on uneven volcanic terrain and is weather dependent; a less strenuous viewpoint or alternative morning excursion can be arranged if preferred.', },
+    { destination: 'Bali · Nusa Penida', name: 'Nusa Penida island escape', detail: 'Take a boat across to Nusa Penida for a day of dramatic coastal scenery, viewpoints and secluded bays. The route can be tailored around sea conditions and your preferred pace; boat crossings and road journeys can be bumpy, so this is best suited to travellers comfortable with a full day out.', image: '/images/excursions/indonesia-nusa-penida-island-escape.webp' },
+    { destination: 'Bali · Mount Batur', name: 'Mount Batur sunrise experience', detail: 'Set off before dawn with a local guide to watch the sunrise over Bali’s volcanic landscape. This early-start experience involves walking on uneven volcanic terrain and is weather dependent; a less strenuous viewpoint or alternative morning excursion can be arranged if preferred.', image: '/images/excursions/indonesia-mount-batur-sunrise.webp' },
   ],
   faqs: [
     { question: 'Can I choose between the Classic and Luxury hotel options?', answer: 'Yes. The two collections are examples to help you compare styles of accommodation. We can also tailor the hotels, room categories and length of stay to your preferences.' },
