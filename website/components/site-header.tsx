@@ -68,7 +68,7 @@ export default function SiteHeader({ back = false }: { back?: boolean }) {
         </div>
         <nav className="secondary-nav" aria-label="Explore the website">
           {navigationGroups.map((group) => (
-            <details className="secondary-nav-group" key={group.title}>
+            <details className="secondary-nav-group" name="site-secondary-nav" key={group.title}>
               <summary>{group.title}<span aria-hidden="true">⌄</span></summary>
               <div className="secondary-nav-panel">
                 <Link className="secondary-nav-heading" href={group.href}>{group.title}<span aria-hidden="true">↗</span></Link>
