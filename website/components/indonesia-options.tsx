@@ -61,13 +61,26 @@ export default function IndonesiaOptions({ trip }: { trip:TripIdea }) {
       <div className={styles.panel}>
         {tab==='hotels' && <>
           <p className={styles.note}>The room photographs are illustrative of the named hotels; the exact quoted room category and availability will be reconfirmed with your personalised quotation.</p>
-          {trip.tiers.map(tier=><section key={tier.id} className={styles.hotelCollection}>
-            <div className={styles.collectionHead}><div><p className={styles.eyebrow}>{tier.label}</p><h3>{tier.label}</h3></div><p className={styles.collectionPrice}>£{tier.price?.toLocaleString('en-GB')} <span>per person*</span></p></div>
-            <div className={styles.hotels}>{tier.hotels.map(hotel=><article className={styles.hotel} key={hotel.name}>
-              <div className={styles.hotelText}><span className={styles.tag}>{hotel.place} · {hotel.nights} {hotel.nights===1?'night':'nights'}</span><h3>{hotel.name}</h3><p>{hotel.name==='ibis Amsterdam Centre'?'A practical central stopover opposite Amsterdam Centraal, with the city close at hand.':hotel.name==='Kimpton De Witt Amsterdam'?'A stylish Amsterdam base near the station and the historic city centre.':hotel.name==='Mercure Convention Center Ancol'?'A waterfront hotel in Ancol, offering a relaxed base for exploring North Jakarta.':hotel.name==='Shangri-La Jakarta'?'An elegant city hotel and comfortable base for discovering Jakarta.':hotel.name==='Mercure Kuta Bali'?'A Kuta beach-area stay for your week on the island.':'A contemporary Seminyak beachfront hotel for the Bali portion of the journey.'}</p><p className={styles.room}>{hotel.room}</p></div>
-              <div className={styles.hotelVisual}>{/* eslint-disable-next-line @next/next/no-img-element */}<img src={hotelImages[hotel.name]} alt={`Supplied hotel photograph for ${hotel.name}; room pictured may differ from quoted category`} loading="lazy"/><span>Room category and availability subject to confirmation</span></div>
-            </article>)}</div>
-          </section>)}
+          <div className={styles.hotelTierColumns}>
+            {trip.tiers.map(tier => <section className={styles.hotelTierGroup} key={tier.id} aria-label={tier.label}>
+              <h3 className={styles.hotelTierHeading}>{tier.label} · £{tier.price?.toLocaleString('en-GB')} pp</h3>
+              <div className={styles.hotels}>
+                {tier.hotels.map(hotel => <article className={styles.hotel} key={tier.id+hotel.name}>
+                  <div className={styles.hotelText}>
+                    <span className={styles.tag}>{hotel.place} · {hotel.nights} {hotel.nights===1?'night':'nights'}</span>
+                    <h3>{hotel.name}</h3>
+                    <p>{hotel.name==='ibis Amsterdam Centre'?'A convenient central stopover opposite Amsterdam Centraal, with the city close at hand.':hotel.name==='Kimpton De Witt Amsterdam'?'A stylish Amsterdam base near the station and the historic city centre.':hotel.name==='Mercure Convention Center Ancol'?'A waterfront hotel in Ancol, offering a relaxed base for exploring North Jakarta.':hotel.name==='Shangri-La Jakarta'?'An elegant city hotel and comfortable base for discovering Jakarta.':hotel.name==='Mercure Kuta Bali'?'A Kuta beach-area stay for your week on the island.':'A contemporary Seminyak beachfront hotel for the Bali portion of the journey.'}</p>
+                    <p className={styles.room}>{hotel.room}</p>
+                  </div>
+                  <div className={styles.hotelVisual}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={hotelImages[hotel.name]} alt={`Supplied hotel photograph for ${hotel.name}; the room pictured may differ from the quoted category`} loading="lazy"/>
+                    <span>Room category and availability subject to confirmation</span>
+                  </div>
+                </article>)}
+              </div>
+            </section>)}
+          </div>
         </>}
         {tab==='weather' && <>
           <p className={styles.note}>Historical monthly climate averages, not a forecast. Amsterdam uses Schiphol station data; Jakarta uses Soekarno-Hatta Airport; Bali combines Ngurah Rai mean temperatures with Denpasar rainfall averages. Conditions can vary locally.</p>
