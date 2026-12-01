@@ -58,6 +58,18 @@ type TripPrefill = {
 };
 
 const tripPrefills: Record<string, TripPrefill> = {
+  'jakarta-bali-indonesia-twin-centre': {
+    destination: 'Indonesia — Jakarta and Bali',
+    style: 'A 16-day Indonesia holiday with an Amsterdam stopover, five nights in Jakarta, seven nights in Bali and a private Ubud excursion. Optional Timor-Leste extension to Dili can be added.',
+    duration: '16 days / 13 nights',
+    notes: 'Interested in the Jakarta and Bali itinerary. Classic Escape is £1,999pp or Luxury Escape is £3,199pp, based on two sharing. Prices are illustrative and subject to availability and a personalised quotation. Optional Timor-Leste extension is quoted separately.',
+    options: {
+      classic: 'Classic Escape — ibis Amsterdam Centre, Mercure Convention Center Ancol and Mercure Kuta Bali (£1,999pp indicative)',
+      luxury: 'Luxury Escape — Kimpton De Witt Amsterdam, Shangri-La Jakarta and Hotel Indigo Bali Seminyak Beach (£3,199pp indicative)',
+      'timor-leste': 'Optional Indonesia and Timor-Leste extension — Bali to Dili return, duration and accommodation tailored separately; price on request',
+    },
+  },
+
   'kuala-lumpur-genting-langkawi': {
     destination: 'Malaysia — Kuala Lumpur, Genting Highlands and Langkawi',
     style: 'A 14-day three-stop Malaysia holiday with a private Kuala Lumpur city tour, Batu Caves stop, Genting Highlands stay and Langkawi island time',
