@@ -446,7 +446,7 @@ export const bruneiCapitalBeach: TripIdea = {
     { heading: 'DAY 12 · SUN 20 JUNE', title: 'Arrive home', description: 'Arrive at London Heathrow at approximately 06:25, bringing your Brunei escape to a close.' },
   ],
   included: [
-    'Return international flights with Royal Brunei Airlines, UK–Brunei, with the stated 2kg check-in luggage per person to be reconfirmed before booking',
+    'Return international flights with Royal Brunei Airlines, UK–Brunei, with the stated 25kg check-in luggage per person to be reconfirmed before booking',
     'Three nights at Radisson Hotel Brunei Darussalam in a Superior Room, with breakfast',
     'Six nights at The Empire Brunei in a Deluxe Room, with breakfast',
     'Twin or double accommodation with private facilities',
