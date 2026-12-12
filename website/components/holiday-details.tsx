@@ -107,7 +107,7 @@ const hotelImages: Record<string,string> = {
   'ibis budget Phnom Penh Riverside': '/images/hotels/ibis-budget-phnom-penh-riverside.webp',
   'ibis Styles Siem Reap': '/images/hotels/ibis-styles-siem-reap.webp',
   'Sofitel Phnom Penh Phokeethra': '/images/hotels/sofitel-phnom-penh-phokeethra.webp',
-  'Sofitel Angkor Phokeethra Golf & Spa Resort': '/images/hotels/sofitel-angkor-phokeethra.webp',
+  'Sofitel Angkor Phokeethra Golf & Spa Resort': '/images/hotels/sofitel-angkor-phokeethra.webp',\n  'Radisson Hotel Brunei Darussalam': '/images/hotels/radisson-hotel-brunei-darussalam.webp',\n  'The Empire Brunei': '/images/hotels/theempirebrunei-superior.webp',
 };
 
 const excursionImages: Record<string,string> = {
@@ -173,7 +173,7 @@ function ClimateChart({ weather, unit }: { weather: { city: string; months: read
 }
 
 export default function HolidayDetails({ trip }: { trip: TripIdea }) {
-  const country = trip.country === 'Cambodia' ? 'Cambodia' : trip.country === 'Vietnam' ? 'Vietnam' : trip.country === 'Laos' ? 'Laos' : 'Thailand';
+  const country = trip.country === 'Brunei' ? 'Brunei' : trip.country === 'Cambodia' ? 'Cambodia' : trip.country === 'Vietnam' ? 'Vietnam' : trip.country === 'Laos' ? 'Laos' : 'Thailand';
   const data = info[country];
   const [tab, setTab] = useState<'hotels'|'weather'|'excursions'>('hotels');
   const [city, setCity] = useState(0);
