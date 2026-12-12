@@ -40,6 +40,7 @@ const destinationGuidance: Record<string, { heading: string; detail: string; rel
     relatedHref: '/inspiration/luang-prabang-vientiane-twin-centre/',
     relatedLabel: 'Laos twin-centre holiday',
   },
+  Brunei: { heading: 'A tailor-made Brunei capital and beach escape', detail: 'Discover the landmarks and waterfront of Bandar Seri Begawan before moving to Jerudong for six nights at The Empire Brunei. This itinerary balances a guided introduction to the capital with an unhurried beachfront resort stay.', relatedHref: '/inspiration/singapore-batam-johor-three-country/', relatedLabel: 'Three-country Singapore, Batam & Johor holiday' },
   Laos: {
     heading: 'A tailor-made Laos holiday, heritage and riverside life',
     detail: 'Discover Luang Prabang and Vientiane on a two-centre journey that balances historic sights with time to unwind. The suggested hotels and guided experiences are examples; your final route and travel arrangements can be tailored to your interests and dates.',
