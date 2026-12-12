@@ -1,7 +1,14 @@
+import type { Metadata } from 'next';
 import SiteHeader from '../components/site-header';
 import SiteFooter from '../components/site-footer';
 import Link from 'next/link';
 import Image from 'next/image';
+
+export const metadata: Metadata = {
+  title: 'Personal Travel Planner UK | Tailor-Made Holidays',
+  description: 'An independent UK travel planner for personalised long-haul holidays, complex itineraries and tailor-made journeys across Asia and beyond. Start with a complimentary consultation.',
+  alternates: { canonical: '/' },
+};
 
 export const dynamic = 'force-dynamic';
 
@@ -14,8 +21,8 @@ export default function Home() {
           <div className="copy">
             <p className="eyebrow">TAILOR-MADE TRAVEL · ASIA & BEYOND</p>
             <h1>Your planet.<br />Your <em>plan.</em></h1>
-            <p className="tagline">Tailor-made travel, built around you.</p>
-            <p className="intro">The places you’ve dreamed of. The discoveries you haven’t. Thoughtfully planned journeys, shaped around what matters to you.</p>
+            <p className="tagline">Your personal travel planner for journeys beyond the ordinary.</p>
+            <p className="intro">An independent UK travel planning service for the places you’ve dreamed of and the discoveries you haven’t. We bring routes, stays and experiences together into thoughtful journeys shaped around what matters to you.</p>
             <div className="contact">
               <Link className="button" href="/plan-my-trip/">Start planning your journey ↗</Link>
               <p className="note">Your initial consultation is complimentary and there’s no obligation.</p>
@@ -32,7 +39,7 @@ export default function Home() {
           <div className="principles">
             <article><span>01 /</span><h3>Tailor-made, truly.</h3><p>From multi-centre adventures to family escapes, your requirements shape the itinerary. Every journey begins with you.</p></article>
             <article><span>02 /</span><h3>Asia. And beyond.</h3><p>Specialist knowledge of Asia and complex long-haul travel, with an eye for the lesser-known places that make a trip your own.</p></article>
-            <article><span>03 /</span><h3>People who plan.</h3><p>Experienced travel planning supported by smarter digital tools. Personal advice, considered details and a real person behind your journey.</p></article>
+            <article><span>03 /</span><h3>People who plan.</h3><p>Experienced personal travel planning supported by smarter digital tools. Considered advice, careful details and a real person behind your journey.</p><Link href="/travel-planning/">Discover our travel planning service ↗</Link></article>
           </div>
         </section>
 
