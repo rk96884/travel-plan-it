@@ -58,6 +58,16 @@ type TripPrefill = {
 };
 
 const tripPrefills: Record<string, TripPrefill> = {
+  'brunei-capital-beach-luxury-escape': {
+    destination: 'Brunei — Bandar Seri Begawan and Jerudong',
+    style: 'A 12-day Brunei capital and beachfront escape, with a guided Bandar Seri Begawan city tour followed by six nights at The Empire Brunei. Private chauffeur transfers and time at leisure.',
+    duration: '12 days / 9 nights',
+    notes: 'Interested in the Brunei capital discovery and beachfront luxury itinerary. The example price is £1,999pp based on two sharing, with three nights at Radisson Hotel Brunei Darussalam and six nights at The Empire Brunei. Price, flights, schedules and availability are indicative and require reconfirmation in a personalised quotation.',
+    options: {
+      standard: 'Brunei escape — Radisson Hotel Brunei Darussalam (3 nights) and The Empire Brunei (6 nights), £1,999pp indicative',
+    },
+  },
+
   'jakarta-bali-indonesia-twin-centre': {
     destination: 'Indonesia — Jakarta and Bali',
     style: 'A 16-day Indonesia holiday with an Amsterdam stopover, five nights in Jakarta, seven nights in Bali and a private Ubud excursion. Optional Timor-Leste extension to Dili can be added.',

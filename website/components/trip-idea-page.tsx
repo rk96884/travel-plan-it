@@ -40,6 +40,7 @@ const destinationGuidance: Record<string, { heading: string; detail: string; rel
     relatedHref: '/inspiration/luang-prabang-vientiane-twin-centre/',
     relatedLabel: 'Laos twin-centre holiday',
   },
+  Brunei: { heading: 'A tailor-made Brunei capital and beach escape', detail: 'Discover the landmarks and waterfront of Bandar Seri Begawan before moving to Jerudong for six nights at The Empire Brunei. This itinerary balances a guided introduction to the capital with an unhurried beachfront resort stay.', relatedHref: '/inspiration/singapore-batam-johor-three-country/', relatedLabel: 'Three-country Singapore, Batam & Johor holiday' },
   Laos: {
     heading: 'A tailor-made Laos holiday, heritage and riverside life',
     detail: 'Discover Luang Prabang and Vientiane on a two-centre journey that balances historic sights with time to unwind. The suggested hotels and guided experiences are examples; your final route and travel arrangements can be tailored to your interests and dates.',
@@ -50,14 +51,14 @@ const destinationGuidance: Record<string, { heading: string; detail: string; rel
 
 export default function TripIdeaPage({ trip }: { trip: TripIdea }) {
   const enquiry = (tier?: string) => `/plan-my-trip/?trip=${encodeURIComponent(trip.slug)}${tier ? `&tier=${encodeURIComponent(tier)}` : ''}`;
-  return <main id="main" className={`${styles.page} ${trip.country === "India" ? styles.mumbai : trip.country === "Cambodia" || trip.country === "Vietnam" || trip.country === "Laos" || trip.country === "Malaysia" || trip.country === "Indonesia" ? styles.cambodia : styles.thailand}`}>
-    <div className={styles.breadcrumb}><Link href="/tailor-made-holidays/">← All tailor-made holidays</Link><span> / {trip.country || "Thailand"} / {trip.country === "Singapore, Indonesia & Malaysia" ? "Singapore, Batam & Johor Bahru" : trip.country === "Laos" ? "Luang Prabang & Vientiane" : trip.country === "Malaysia" ? "Kuala Lumpur, Genting Highlands & Langkawi" : trip.country === "Indonesia" ? "Jakarta & Bali" : trip.country === "Vietnam" ? "Hanoi & Ho Chi Minh City" : trip.country === "India" ? "Mumbai" : trip.country ? "Phnom Penh & Siem Reap" : "Bangkok & Phuket"}</span></div>
+  return <main id="main" className={`${styles.page} ${trip.country === "India" ? styles.mumbai : trip.country === "Brunei" ? styles.brunei : trip.country === "Cambodia" || trip.country === "Vietnam" || trip.country === "Laos" || trip.country === "Malaysia" || trip.country === "Indonesia" ? styles.cambodia : styles.thailand}`}>
+    <div className={styles.breadcrumb}><Link href="/tailor-made-holidays/">← All tailor-made holidays</Link><span> / {trip.country || "Thailand"} / {trip.country === "Singapore, Indonesia & Malaysia" ? "Singapore, Batam & Johor Bahru" : trip.country === "Laos" ? "Luang Prabang & Vientiane" : trip.country === "Malaysia" ? "Kuala Lumpur, Genting Highlands & Langkawi" : trip.country === "Indonesia" ? "Jakarta & Bali" : trip.country === "Vietnam" ? "Hanoi & Ho Chi Minh City" : trip.country === "India" ? "Mumbai" : trip.country === "Brunei" ? "Bandar Seri Begawan & Jerudong" : trip.country ? "Phnom Penh & Siem Reap" : "Bangkok & Phuket"}</span></div>
     <section className={styles.hero}>
       <div className={styles.heroCopy}>
         <p className={styles.eyebrow}>{trip.eyebrow}</p>
         <h1>{trip.title}</h1>
         <p className={styles.lead}>{trip.summary}</p>
-        <div className={styles.stats}><span>{trip.duration} / {trip.nights}</span><span>{trip.country === "Singapore, Indonesia & Malaysia" ? "Three countries" : trip.country === "India" ? "City and beach escape" : trip.country === "Malaysia" ? "Three destinations" : trip.country === "Indonesia" ? "Two destinations + optional extension" : "Private guided tours"}</span><span>{trip.country === "India" ? `${trip.tiers.length} package options` : "Two accommodation options"}</span></div>
+        <div className={styles.stats}><span>{trip.duration} / {trip.nights}</span><span>{trip.country === "Singapore, Indonesia & Malaysia" ? "Three countries" : trip.country === "India" ? "City and beach escape" : trip.country === "Brunei" ? "Capital and beachfront resort" : trip.country === "Malaysia" ? "Three destinations" : trip.country === "Indonesia" ? "Two destinations + optional extension" : "Private guided tours"}</span><span>{trip.country === "India" ? `${trip.tiers.length} package options` : trip.country === "Brunei" ? "One tailored package" : "Two accommodation options"}</span></div>
         <p className={styles.from}>From <strong>£{Math.min(...trip.tiers.map(t => t.price).filter((p): p is number => p !== null)).toLocaleString('en-GB')}</strong> <span>per person* · indicative, dates flexible</span></p>
         <TrackedEnquiryLink className={styles.button} href={enquiry()} tripSlug={trip.slug} position="hero">Enquire about this journey ↗</TrackedEnquiryLink>
         <p className={styles.fine}>*Indicative price based on two adults sharing. Indicative only; not a live or guaranteed offer. Flights, accommodation and availability require reconfirmation.</p>
