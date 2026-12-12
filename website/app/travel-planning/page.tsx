@@ -6,8 +6,8 @@ import SiteFooter from '../../components/site-footer';
 import styles from './travel-planning.module.css';
 
 export const metadata: Metadata = {
-  title: 'Travel Planning | Tailor-Made Holidays & Complex Itineraries',
-  description: 'Personal travel planning for tailor-made long-haul holidays, complex itineraries and multi-centre journeys, with particular expertise in Asia.',
+  title: 'Personal Travel Planning | Tailor-Made Holidays & Itineraries',
+  description: 'Work with a personal travel planner to shape a tailor-made long-haul holiday, multi-centre trip or complex itinerary. Independent UK travel planning with expertise in Asia.',
   alternates: { canonical: 'https://mytravelplanit.co.uk/travel-planning' },
   robots: { index: true, follow: true },
 };
@@ -53,8 +53,8 @@ export default function TravelPlanningPage() {
         <section className={styles.hero}>
           <div>
             <p className={styles.eyebrow}>TAILOR-MADE TRAVEL PLANNING</p>
-            <h1>Your journey,<br /><em>properly planned.</em></h1>
-            <p className={styles.lede}>Thoughtful travel planning for long-haul holidays, complex itineraries and journeys across Asia — designed around how you actually want to travel.</p>
+            <h1>Your personal travel planner.<br /><em>Your journey, properly planned.</em></h1>
+            <p className={styles.lede}>Personal travel planning for long-haul holidays, complex itineraries and journeys across Asia. Work with a real person who will consider your dates, budget, interests and pace, then shape the details around how you want to travel.</p>
             <div className={styles.actions}>
               <Link className={styles.button} href="/plan-my-trip/">Start planning your trip ↗</Link>
               <Link className={styles.textLink} href="/inspiration/">Explore travel inspiration</Link>
@@ -77,6 +77,16 @@ export default function TravelPlanningPage() {
           </div>
         </section>
 
+
+        <section className={styles.intro}>
+          <p className={styles.eyebrow}>WHEN A PERSONAL TRAVEL PLANNER HELPS</p>
+          <div>
+            <h2>Good planning makes the difference when a trip has more moving parts.</h2>
+            <p>A personal travel planner can be particularly helpful when you are combining several destinations, organising a special occasion, travelling a long way from home or simply do not have the time to research every detail yourself.</p>
+            <p>We look at the journey as a whole: how the route fits together, where to stay, how to get between places and which experiences deserve a place in your itinerary. You remain involved in the decisions, with a real person helping you work through the possibilities.</p>
+            <p>Explore our <Link href="/tailor-made-holidays/">tailor-made holiday ideas</Link>, or <Link href="/plan-my-trip/">tell us what you have in mind</Link> to start with a complimentary consultation.</p>
+          </div>
+        </section>
         <section className={styles.how}>
           <div className={styles.sectionHeading}><p className={styles.eyebrow}>HOW OUR TRAVEL PLANNING WORKS</p><h2>From a first idea to a journey that fits.</h2></div>
           <div className={styles.steps}>{steps.map(([number, title, text]) => <article key={number}><span>{number} /</span><h3>{title}</h3><p>{text}</p></article>)}</div>
