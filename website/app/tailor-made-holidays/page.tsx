@@ -8,8 +8,8 @@ import { indonesiaJakartaBali } from '../../lib/indonesia-trip';
 import styles from './holidays.module.css';
 
 export const metadata: Metadata = {
-  title: 'Tailor-Made Holidays | Twin-Centre & Multi-Centre Trips',
-  description: 'Explore tailor-made holidays in India, Thailand, Cambodia, Vietnam, Laos, Singapore, Indonesia and Malaysia. Compare twin-centre itinerary ideas and personalise your hotels, experiences and route.',
+  title: 'Tailor-Made Holidays in Asia | Twin-Centre & Multi-Centre Trips',
+  description: 'Explore tailor-made holidays across Asia, from Thailand and India to Cambodia, Vietnam, Laos, Singapore, Indonesia and Malaysia. Discover multi-centre ideas and make the journey your own.',
   alternates: { canonical: '/tailor-made-holidays' },
 };
 
@@ -22,6 +22,14 @@ export default function TailorMadeHolidays() {
       <h1>Journeys to make <em>your own.</em></h1>
       <p>Explore tailor-made holidays in India, Thailand, Cambodia, Vietnam, Laos, Singapore, Indonesia and Malaysia, with thoughtfully planned twin-centre and multi-country routes and the flexibility to make them your own. These are itinerary ideas, not fixed departures: choose your hotels, refine the route and travel in your own way.</p>
       <Link className={styles.button} href="/plan-my-trip/">Plan a tailor-made journey ↗</Link>
+    </section>
+
+    <section className={styles.intro} aria-labelledby="thailand-heading">
+      <p className={styles.eyebrow}>TAILOR-MADE THAILAND HOLIDAYS</p>
+      <h2 id="thailand-heading">Discover Thailand, your way.</h2>
+      <p>From the energy of Bangkok to the beaches of Phuket and the quieter coastline of Khanom, Thailand offers plenty of ways to create a journey that feels entirely your own. Combine destinations, choose the places you want to stay and shape the pace around the experiences that matter to you.</p>
+      <p>Our <Link href="/inspiration/bangkok-phuket-twin-centre/">Bangkok and Phuket twin-centre holiday</Link> is one place to start. It is an itinerary idea, not a fixed package: the route, accommodation and details can be discussed around your plans.</p>
+      <Link className={styles.button} href="/inspiration/bangkok-phuket-twin-centre/">Explore Bangkok &amp; Phuket ↗</Link>
     </section>
     <section className={styles.collection} aria-labelledby="journeys-heading">
       <div className={styles.heading}><p className={styles.eyebrow}>OUR HOLIDAY IDEAS</p><h2 id="journeys-heading">Where will you go?</h2></div>
