@@ -155,6 +155,12 @@ const excursionImages: Record<string,string> = {
   'Phuket scenic coastal tour': '/images/excursions/phuket-coastal-tour.webp',
   'Phnom Penh heritage highlights': '/images/excursions/phnom-penh-heritage.webp',
   'Angkor temples discovery': '/images/excursions/angkor-temples-discovery.webp',
+  'Kampong Ayer water village': '/images/excursions/brunei-kampong-ayer-water-village.webp',
+  'Sultan Omar Ali Saifuddien Mosque': '/images/excursions/brunei-sultan-omar-ali-saifuddien-mosque.webp',
+  'Royal Regalia Museum': '/images/excursions/brunei-royal-regalia-museum.webp',
+  'Jame’ Asr Hassanil Bolkiah Mosque': '/images/excursions/brunei-sultan-omar-ali-saifuddien-mosque.webp',
+  'Ulu Temburong National Park': '/images/excursions/brunei-ulu-temborong-national-park.webp',
+  'The Empire Brunei resort day': '/images/excursions/brunei-empire-resort-day.webp',
 };
 
 const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
