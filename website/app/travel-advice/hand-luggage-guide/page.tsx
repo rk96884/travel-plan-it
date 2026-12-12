@@ -7,8 +7,8 @@ import HandLuggageTools from './hand-luggage-tools';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: 'Hand Luggage Rules UK: Cabin Bags, Liquids & Packing | Travel Plan It',
-  description: 'A practical UK hand luggage guide covering airline cabin bag sizes, liquids at airport security, power banks, medicines, prohibited items and a handy packing checklist.',
+  title: 'UK Hand Luggage Rules: Cabin Bag Sizes, Liquids & Airline Allowances',
+  description: 'Flying from the UK? Check cabin bag sizes, airline allowances, airport liquid rules, power bank restrictions, medicines and what you can take on board.',
   alternates: { canonical: 'https://mytravelplanit.co.uk/travel-advice/hand-luggage-guide' },
   openGraph: {
     title: 'The UK Hand Luggage Guide: What Can You Take on a Plane?',
@@ -21,6 +21,7 @@ export const metadata: Metadata = {
 const airlineRows = [
   { airline: 'British Airways', small: '40 × 30 × 15 cm', cabin: '56 × 45 × 25 cm', weight: 'No stated cabin-bag weight limit; you must lift it unaided', note: 'One small handbag/backpack plus one cabin bag', url: 'https://www.britishairways.com/content/information/baggage-essentials' },
   { airline: 'easyJet', small: '45 × 36 × 20 cm', cabin: '56 × 45 × 25 cm', weight: '15 kg per bag', note: 'Small bag included; large bag must be included in fare, membership or added', url: 'https://www.easyjet.com/en/help/baggage/cabin-bags' },
+  { airline: 'Wizz Air', small: '40 × 30 × 20 cm', cabin: '55 × 40 × 23 cm', weight: '10 kg per bag', note: 'Small under-seat bag included; larger trolley bag requires WIZZ Priority', url: 'https://www.wizzair.com/en-gb/help-centre/booking-information-and-services/baggage/baggage-allowance/cabin-baggage' },
   { airline: 'Ryanair', small: '40 × 30 × 20 cm', cabin: '55 × 40 × 20 cm', weight: '10 kg for the larger cabin bag', note: 'Small personal bag included; larger cabin bag with Priority & 2 Cabin Bags', url: 'https://help.ryanair.com/hc/en-gb/articles/12888036565521-Ryanair-s-Bag-Policy' },
   { airline: 'Jet2', small: '40 × 30 × 20 cm', cabin: '56 × 45 × 25 cm', weight: '10 kg for the larger cabin bag', note: 'Both an under-seat bag and 10 kg cabin bag are included', url: 'https://www.jet2.com/en/baggage' },
   { airline: 'Virgin Atlantic', small: '40 × 30 × 15 cm', cabin: '56 × 36 × 23 cm', weight: '10 kg in Economy and Premium; Upper Class allowance differs', note: 'One under-seat bag plus cabin baggage', url: 'https://www.virginatlantic.com/gb/en/travel-information/baggage-allowance.html' },
@@ -31,7 +32,8 @@ const airlineRows = [
 const faqs = [
   { q: 'Is the 100ml liquids rule still in force in the UK?', a: 'At most UK airports, liquids must still be in containers of no more than 100ml, but some airports have approved scanners that allow containers up to 2 litres. The rules depend on the airport and can differ on your return or connecting journey. Check every airport on your itinerary before packing.' },
   { q: 'Does my airline decide what liquids I can take through security?', a: 'No. Airport security rules govern what can pass through the security checkpoint. Your airline separately decides the size, number and weight of bags you may take into the cabin. You need to meet both sets of rules.' },
-  { q: 'Can I take a power bank in hand luggage?', a: 'Power banks must be carried in the cabin, not checked baggage. Current UK CAA guidance allows up to two per person; those up to 100Wh do not need operator approval, while power banks over 100Wh and up to 160Wh need airline approval. They must not be recharged on board. Check your airline’s current policy before travelling.' },
+  { q: 'Can I take a power bank in hand luggage?', a: 'Power banks must be carried in the cabin, not checked baggage. Current UK CAA guidance limits passengers to two power banks. Those up to 100Wh do not need operator approval; power banks over 100Wh and up to 160Wh need airline approval. They must not be recharged on board, and the CAA advises against using them to charge other devices during the flight. Check your airline’s current policy before travelling.' },
+  { q: 'Can I use a power bank to charge my phone during a flight?', a: 'You must not recharge the power bank itself on board. The UK CAA also advises passengers not to use power banks to recharge phones or other portable electronic devices during the flight. Follow your airline’s instructions, as individual carriers may apply stricter rules.' },
   { q: 'Can I take prescription medication and medical liquids?', a: 'Essential medicines and liquids for special dietary requirements can be carried in containers up to 2 litres through UK airport security. Keep medicines accessible and carry supporting documentation where appropriate. Contact your airline and airport in advance if you have medical equipment, sharps or unusual requirements.' },
   { q: 'Can I take a laptop in my hand luggage?', a: 'Laptops and tablets are generally permitted in cabin baggage. Whether you need to remove them at security depends on the airport and the screening equipment in use. Follow the instructions at the checkpoint and check your airline’s cabin-bag allowance.' },
   { q: 'Are cabin bag dimensions measured including wheels and handles?', a: 'Airlines commonly include wheels, handles and external pockets in their published dimensions. Measure the bag at its fullest points and leave room for it to fit in the airline’s bag sizer.' },
@@ -57,7 +59,7 @@ export default function HandLuggageGuidePage() {
               <p className={styles.eyebrow}>TRAVEL SMARTER · BEFORE YOU FLY</p>
               <h1>The UK hand luggage <em>guide.</em></h1>
               <p className={styles.lede}>What can you take on a plane? From cabin bag sizes and liquids to power banks, medication and everyday essentials, here is what to check before you fly.</p>
-              <p className={styles.reviewed}>Reviewed 1 December 2026 · Always confirm the latest rules before departure.</p>
+              <p className={styles.reviewed}>Reviewed 12 December 2026 · Always confirm the latest rules before departure.</p>
               <a className={styles.jump} href="#airline-allowances">Compare airline cabin bag allowances ↓</a>
             </div>
             <figure className={styles.heroImage}>
@@ -94,14 +96,14 @@ export default function HandLuggageGuidePage() {
                 <p className={styles.eyebrow}>AIRLINE CABIN BAG ALLOWANCES</p>
                 <h2>Compare popular airlines.</h2>
               </div>
-              <p className={styles.sectionLead}>A quick reference for commonly used fares. Dimensions are shown as length × width × depth, unless the airline presents them in another order. Allowances can vary by route, fare, cabin, aircraft and booking conditions.</p>
+              <p className={styles.sectionLead}>A quick reference to commonly used cabin-bag allowances, including what is included with a basic fare and what requires an upgrade or add-on. Dimensions are shown as length × width × depth. The Wizz Air entry was checked on 12 December 2026; allowances can vary by route, fare, cabin, aircraft and booking conditions.</p>
               <div className={styles.tableWrap}>
                 <table>
-                  <thead><tr><th>Airline</th><th>Small / under-seat bag</th><th>Cabin bag</th><th>Weight</th><th>Important detail</th></tr></thead>
+                  <thead><tr><th>Airline</th><th>Small / under-seat bag</th><th>Cabin bag</th><th>Weight</th><th>What’s included</th></tr></thead>
                   <tbody>{airlineRows.map(row => <tr key={row.airline}><th scope="row"><a href={row.url} target="_blank" rel="noreferrer">{row.airline} ↗</a></th><td>{row.small}</td><td>{row.cabin}</td><td>{row.weight}</td><td>{row.note}</td></tr>)}</tbody>
                 </table>
               </div>
-              <p className={styles.note}>This is a guide, not a substitute for your booking. Check the airline’s live baggage page and your specific fare before travelling. Partner-operated flights may have different rules, and some airlines may place cabin bags in the hold if space is limited.</p>
+              <p className={styles.note}>This is a guide, not a substitute for your booking. “Included” refers to the standard allowance described by the airline; larger overhead cabin bags may require a paid add-on or a qualifying fare. The table is a starting point, not a live validation of every carrier’s current policy. Check the airline’s live baggage page and your exact booking before travelling. Partner-operated flights may have different rules, and some airlines may place cabin bags in the hold if space is limited.</p>
             </section>
 
             <section className={styles.checkerSection} id="item-checker">
@@ -117,7 +119,7 @@ export default function HandLuggageGuidePage() {
               <p className={styles.eyebrow}>DON’T GET CAUGHT OUT</p>
               <h2>Items that need a little extra thought.</h2>
               <div className={styles.adviceGrid}>
-                <article><h3>Power banks & spare batteries</h3><p>Carry power banks and spare lithium batteries in your cabin baggage, protect them from damage or short circuit, and check the watt-hour rating. Current CAA guidance limits passengers to two power banks; airline approval is needed for certain higher-capacity units. Do not recharge them on board.</p><a href="https://www.caa.co.uk/air-passengers/about-your-trip/baggage/safety-advice-on-what-to-pack/" target="_blank" rel="noreferrer">CAA battery and packing advice ↗</a></article>
+                <article><h3>Power banks & spare batteries</h3><p>Carry power banks and spare lithium batteries in your cabin baggage, protect them from damage or short circuit, and check the watt-hour rating. Current CAA guidance limits passengers to two power banks. They must not be recharged on board, and the CAA advises against using them to charge other devices during the flight. Power banks over 100Wh and up to 160Wh need airline approval.</p><a href="https://www.caa.co.uk/air-passengers/about-your-trip/baggage/safety-advice-on-what-to-pack/" target="_blank" rel="noreferrer">CAA battery and packing advice ↗</a></article>
                 <article><h3>Medication & medical equipment</h3><p>Keep essential medication accessible during the journey. Liquid medicines, medical devices and sharps may need additional checks or supporting documents. Contact your airline in advance if you need to carry specialist equipment.</p><a href="https://www.gov.uk/hand-luggage-restrictions/essential-medicines-and-medical-equipment" target="_blank" rel="noreferrer">GOV.UK medical items guidance ↗</a></article>
                 <article><h3>Baby milk & food</h3><p>Baby food and milk are exempt from the usual 100ml container limit at UK security, but you may be asked to present them for screening. Check the rules at your departure and transfer airports.</p><a href="https://www.gov.uk/hand-luggage-restrictions/baby-food-and-baby-milk" target="_blank" rel="noreferrer">GOV.UK baby food and milk ↗</a></article>
                 <article><h3>Sharp and pointed objects</h3><p>Some small everyday items, such as scissors with blades no longer than 6cm, may be allowed. Knives with sharp or pointed blades and/or blades longer than 6cm are not permitted in hand luggage. Security staff make the final decision.</p><a href="https://www.gov.uk/hand-luggage-restrictions/personal-items" target="_blank" rel="noreferrer">GOV.UK personal items list ↗</a></article>
