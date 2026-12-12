@@ -96,14 +96,14 @@ export default function HandLuggageGuidePage() {
                 <p className={styles.eyebrow}>AIRLINE CABIN BAG ALLOWANCES</p>
                 <h2>Compare popular airlines.</h2>
               </div>
-              <p className={styles.sectionLead}>A quick reference to commonly used cabin-bag allowances, including what is included with a basic fare and what requires an upgrade or add-on. Dimensions are shown as length × width × depth. Allowances can vary by route, fare, cabin, aircraft and booking conditions. Last checked: 12 December 2026.</p>
+              <p className={styles.sectionLead}>A quick reference to commonly used cabin-bag allowances, including what is included with a basic fare and what requires an upgrade or add-on. Dimensions are shown as length × width × depth. The Wizz Air entry was checked on 12 December 2026; allowances can vary by route, fare, cabin, aircraft and booking conditions.</p>
               <div className={styles.tableWrap}>
                 <table>
                   <thead><tr><th>Airline</th><th>Small / under-seat bag</th><th>Cabin bag</th><th>Weight</th><th>What’s included</th></tr></thead>
                   <tbody>{airlineRows.map(row => <tr key={row.airline}><th scope="row"><a href={row.url} target="_blank" rel="noreferrer">{row.airline} ↗</a></th><td>{row.small}</td><td>{row.cabin}</td><td>{row.weight}</td><td>{row.note}</td></tr>)}</tbody>
                 </table>
               </div>
-              <p className={styles.note}>This is a guide, not a substitute for your booking. “Included” refers to the standard allowance described by the airline; larger overhead cabin bags may require a paid add-on or a qualifying fare. Check the airline’s live baggage page and your exact booking before travelling. Partner-operated flights may have different rules, and some airlines may place cabin bags in the hold if space is limited.</p>
+              <p className={styles.note}>This is a guide, not a substitute for your booking. “Included” refers to the standard allowance described by the airline; larger overhead cabin bags may require a paid add-on or a qualifying fare. The table is a starting point, not a live validation of every carrier’s current policy. Check the airline’s live baggage page and your exact booking before travelling. Partner-operated flights may have different rules, and some airlines may place cabin bags in the hold if space is limited.</p>
             </section>
 
             <section className={styles.checkerSection} id="item-checker">
