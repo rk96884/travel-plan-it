@@ -10,6 +10,8 @@ const navigationGroups = [
     href: '/inspiration/',
     links: [
       { label: 'All travel inspiration', href: '/inspiration/' },
+      { label: 'Brunei: capital & beach escape', href: '/inspiration/brunei-capital-beach-luxury-escape/' },
+      { label: 'Mumbai: winter sunshine', href: '/inspiration/mumbai-winter-sunshine/' },
       { label: 'Malaysia: Kuala Lumpur, Genting & Langkawi', href: '/inspiration/kuala-lumpur-genting-langkawi/' },
       { label: 'Singapore, Batam & Johor', href: '/inspiration/singapore-batam-johor-three-country/' },
       { label: 'Jakarta & Bali', href: '/inspiration/jakarta-bali-indonesia-twin-centre/' },
