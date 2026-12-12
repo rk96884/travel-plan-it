@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 export const metadata: Metadata = {
-  title: 'Plan My Trip | Travel Plan It',
-  description: 'Tell us about your ideal journey and enquire about a personalised tailor-made holiday.',
+  title: 'Plan Your Tailor-Made Holiday | Travel Enquiry',
+  description: 'Share your destination ideas, dates and travel preferences. Start a conversation about a personalised, tailor-made holiday with Travel Plan It.',
   alternates: { canonical: '/plan-my-trip' },
 };
 import SiteHeader from '../../components/site-header';
