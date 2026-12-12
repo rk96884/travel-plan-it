@@ -89,6 +89,24 @@ const info = {
     },
     image: '/images/inspiration/angkor-wat.webp',
   },
+  Brunei: {
+    weather: [
+      { city: 'Bandar Seri Begawan', intro: 'Brunei has a tropical equatorial climate, with warm, humid conditions throughout the year. Daytime temperatures are typically around 30–33°C and nights around 24°C. Rain is possible in every month; June is often a little less wet than the late-year period, but showers remain common.', months: ['24–31','24–31','24–32','24–33','24–33','24–33','24–32','24–33','24–32','24–32','24–32','24–31'], wet: [321,163,143,242,260,238,242,232,235,314,323,359], source: 'https://www.met.gov.bn/Downloadables/CW%202024%20EN.pdf' },
+    ],
+    excursions: [
+      { place: 'Bandar Seri Begawan', name: 'Kampong Ayer water village', detail: 'Explore the historic stilt-house settlement on the Brunei River. Boat arrangements and guided visits can be added.' },
+      { place: 'Bandar Seri Begawan', name: 'Sultan Omar Ali Saifuddien Mosque', detail: 'Visit one of Brunei’s best-known landmarks, admired for its architecture and setting beside the city lagoon. Visitor access is subject to prayer times and local arrangements.' },
+      { place: 'Bandar Seri Begawan', name: 'Royal Regalia Museum', detail: 'Discover the history of the Brunei monarchy through ceremonial objects and royal collections.' },
+      { place: 'Bandar Seri Begawan', name: 'Jame’ Asr Hassanil Bolkiah Mosque', detail: 'See the impressive mosque in the Gadong area, with its distinctive domes and landscaped grounds. Visitor access and dress requirements apply.' },
+      { place: 'Brunei', name: 'Ulu Temburong National Park', detail: 'Consider a full-day nature excursion into Brunei’s rainforest, with river travel and guided activities. This is a longer experience and should be arranged in advance.' },
+      { place: 'Jerudong', name: 'The Empire Brunei resort day', detail: 'Keep time free to enjoy the resort’s beachfront setting, pools, spa and dining without adding a full-day excursion.' },
+    ],
+    hotelCopy: {
+      'Radisson Hotel Brunei Darussalam': 'A centrally located hotel in Bandar Seri Begawan, providing a convenient base for exploring the capital and its waterfront sights.',
+      'The Empire Brunei': 'A landmark beachfront resort in Jerudong, known for its grand architecture, extensive grounds and leisure facilities. The proposed stay is in a Deluxe Room.',
+    },
+    image: '/images/hotels/theempirebrunei-superior.webp',
+  },
 } as const;
 
 const hotelImages: Record<string,string> = {
@@ -107,7 +125,9 @@ const hotelImages: Record<string,string> = {
   'ibis budget Phnom Penh Riverside': '/images/hotels/ibis-budget-phnom-penh-riverside.webp',
   'ibis Styles Siem Reap': '/images/hotels/ibis-styles-siem-reap.webp',
   'Sofitel Phnom Penh Phokeethra': '/images/hotels/sofitel-phnom-penh-phokeethra.webp',
-  'Sofitel Angkor Phokeethra Golf & Spa Resort': '/images/hotels/sofitel-angkor-phokeethra.webp',\n  'Radisson Hotel Brunei Darussalam': '/images/hotels/radisson-hotel-brunei-darussalam.webp',\n  'The Empire Brunei': '/images/hotels/theempirebrunei-superior.webp',
+  'Sofitel Angkor Phokeethra Golf & Spa Resort': '/images/hotels/sofitel-angkor-phokeethra.webp',
+  'Radisson Hotel Brunei Darussalam': '/images/hotels/radisson-hotel-brunei-darussalam.webp',
+  'The Empire Brunei': '/images/hotels/theempirebrunei-superior.webp',
 };
 
 const excursionImages: Record<string,string> = {
