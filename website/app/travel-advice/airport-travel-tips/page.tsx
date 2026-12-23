@@ -72,7 +72,7 @@ export default function AirportTravelTipsPage() {
 
           <section className={styles.section} id="airport-tips">
             <div className={styles.sectionHeading}><p className={styles.eyebrow}>BEFORE YOU LEAVE HOME</p><h2>15 ways to make airport time easier.</h2></div>
-            <div className={styles.tipGrid}>{tips.map(item => <article key={item.number}><span>{item.number} /</span><h3>{item.title}</h3><p>{item.text}</p></article>)}</div>
+            <div className={styles.tipGrid}>{tips.map(item => <article key={item.number}><span>{item.number} /</span><h3>{item.title}</h3><p>{item.text}</p>{item.number === '04' && <p><Link href="/travel-advice/asia-visa-requirements/">Check our Asia visa requirements guide</Link> for passport and entry-preparation advice.</p>}{item.number === '05' && <p>For a practical breakdown of liquid limits and security restrictions, read our <Link href="/travel-advice/hand-luggage-guide/">UK hand luggage guide</Link>.</p>}{item.number === '06' && <p>Our <Link href="/travel-advice/hand-luggage-guide/">hand luggage guide</Link> also covers cabin-bag dimensions and what you can pack.</p>}{item.number === '13' && <p>See <Link href="/travel-advice/how-we-find-flights/">how we research flights and connections</Link> before choosing an itinerary.</p>}{item.number === '14' && <p>For more advice on rest, comfort and adjusting to a new time zone, read our <Link href="/travel-advice/long-haul-flight-tips/">long-haul flight guide</Link>.</p>}</article>)}</div>
           </section>
 
           <section className={styles.section}>
