@@ -57,7 +57,7 @@ export default function HowWeFindFlightsPage() {
             <section className={styles.leadSection}>
               <p className={styles.eyebrow}>THE THINKING BEHIND THE TICKET</p>
               <h2>A flight is one part of the journey. It can shape the whole experience.</h2>
-              <p>Finding flights for a long-haul holiday isn't just about spotting a low price. The choice of departure airport, connection point, arrival time and ticket conditions can influence your first day away, your energy levels and even the order in which you visit destinations.</p>
+              <p>Finding flights for a long-haul holiday isn't just about spotting a low price. The choice of departure airport, connection point, arrival time and ticket conditions can influence your first day away, your energy levels and even the order in which you visit destinations. Our <Link href="/travel-advice/airport-travel-tips/">airport travel guide</Link> explains how to prepare for connections and departure day.</p>
               <p>At Travel Plan It, our approach is to research sensible options around the journey you want to take. We consider the trade-offs and discuss them with you, so the flights fit the holiday — rather than forcing the holiday around the flights.</p>
             </section>
 

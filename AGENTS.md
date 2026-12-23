@@ -34,6 +34,15 @@ The current task establishes documentation only. Subsequent implementation shoul
 - Keep marketing opt-in separate from the trip enquiry. No preselected marketing consent. Do not request passports, payment details or exact birth dates in the initial brief.
 - Keep confidential supplier terms and internal business planning out of public bundles and generated routes.
 
+## Internal linking for advice and destination content
+
+- Treat internal linking as part of writing or updating every advice, destination, itinerary and service page; do not leave useful related pages isolated.
+- Add contextual links within the relevant paragraph or section whenever another Travel Plan It page explains a topic in more depth. For example, link airport-security and liquids references to the UK hand luggage guide, connection and departure-day references to the airport travel guide, and long-haul comfort references to the long-haul flight guide.
+- Use descriptive, natural anchor text that tells readers what they will find. Prefer links in the body copy at the point of relevance over relying only on a generic “related articles” list or footer links.
+- Cross-link in both directions where it genuinely helps the reader, updating existing related pages when a new guide is published.
+- Before completing a content change, review the existing advice pages and relevant destination/service pages for linking opportunities. Only add links that are useful and contextually relevant; avoid forced links, repetitive keyword-rich anchors and excessive linking.
+- Use the site's canonical internal paths and preserve trailing-slash conventions used by the surrounding code.
+
 ## New holiday itinerary pages and enquiry prefilling
 
 - Every new bookable-*idea* / twin-centre itinerary page must link its enquiry CTAs to `/plan-my-trip/?trip=<slug>`, adding `&tier=<tier-id>` when a visitor selects an accommodation tier. These remain enquiries, not confirmed bookings.
