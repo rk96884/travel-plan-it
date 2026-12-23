@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 
 const considerations = [
   { number: '01', title: 'Route and timing', text: 'We consider departure airports, total travel time, arrival hours and how the route fits the first day of your holiday. A late-night arrival can make a seemingly convenient flight less appealing.' },
-  { number: '02', title: 'Connections that work', text: 'Connection time is only part of the picture. We also look at airport changes, terminal transfers, immigration, baggage collection and whether flights are booked together or on separate tickets.' },
+  { number: '02', title: 'Connections that work', text: 'Connection time is only part of the picture. We also look at airport changes, terminal transfers, immigration, baggage collection and whether flights are booked together or on separate tickets. Our <Link href="/travel-advice/airport-travel-tips/">airport travel guide</Link> explains how to prepare for connections and departure day.' },
   { number: '03', title: 'The full cost', text: 'A headline fare may not include checked baggage, seat selection or a transfer from an alternative airport. We compare what matters for your actual trip rather than just the price shown first.' },
   { number: '04', title: 'Your preferences', text: 'Cabin comfort, preferred airlines, accessibility requirements and the balance between price and convenience help shape the options we discuss with you.' },
 ];
