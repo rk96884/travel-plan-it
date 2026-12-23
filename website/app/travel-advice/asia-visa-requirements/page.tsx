@@ -105,7 +105,7 @@ export default function AsiaVisaRequirementsPage() {
                 <li>Check whether a visa is single-entry or allows multiple entries — especially if you plan to leave and return.</li>
                 <li>Make sure your visa covers the border crossing or airport you intend to use.</li>
                 <li>Keep onward or return travel details and accommodation information accessible.</li>
-                <li>Check transit rules if you change airports, collect baggage or pass through immigration during a connection.</li>
+                <li>Check transit rules if you change airports, collect baggage or pass through immigration during a connection. Our <Link href="/travel-advice/airport-travel-tips/">airport travel guide</Link> covers connections and transfers, while the <Link href="/travel-advice/hand-luggage-guide/">hand luggage guide</Link> explains cabin-bag and security rules.</li>
                 <li>Use official government websites for applications and arrival declarations, and be cautious of unofficial sites charging extra fees.</li>
               </ul>
               <p>For more help planning the journey between destinations, read our <Link href="/travel-advice/how-we-find-flights/">guide to researching long-haul flights</Link> and our <Link href="/travel-advice/long-haul-flight-tips/">long-haul flight guide</Link>.</p>
