@@ -81,6 +81,19 @@ export default function AirportTravelTipsPage() {
             <AirportChecklist />
           </section>
 
+          <section className={styles.section} id="uk-airport-drop-off-charges">
+            <div className={styles.sectionHeading}><p className={styles.eyebrow}>UK AIRPORT DROP-OFF CHARGES</p><h2>How much does it cost to drop someone off?</h2></div>
+            <p className={styles.sectionLead}>Many UK airports now charge for using the drop-off area directly outside the terminal. Here are the published standard charges and free alternatives at five major airports. Figures were checked on 23 December 2026; airport tariffs and conditions can change, so always confirm the latest details before setting off.</p>
+            <div className={styles.resourceGrid}>
+              <article><h3>Heathrow</h3><p><strong>£7 per visit</strong> to enter a terminal drop-off zone. Payment is due by midnight the following day if not paid in advance. Free drop-off is available at Park &amp; Ride car parks, with a free bus to the terminal.</p><a href="https://www.heathrow.com/transport-and-directions/terminal-drop-off-charge" target="_blank" rel="noreferrer">Heathrow charges and payment ↗</a></article>
+              <article><h3>Gatwick</h3><p><strong>£10 for up to 10 minutes</strong>, then £1 per additional minute up to 20 minutes. The maximum charge is £30 and the maximum stay is 30 minutes. Long Stay car parks offer up to two hours free, with a shuttle bus to the terminals.</p><a href="https://www.gatwickairport.com/transport-options/drop-off.html" target="_blank" rel="noreferrer">Gatwick drop-off information ↗</a></article>
+              <article><h3>Stansted</h3><p><strong>£10 for up to 15 minutes</strong>; stays over 15 minutes are charged at £28. Free drop-off is available in the Mid Stay car park for up to 60 minutes, with a shuttle bus to the terminal.</p><a href="https://www.stanstedairport.com/transport-and-directions/parking/pick-up-and-drop-off/" target="_blank" rel="noreferrer">Stansted drop-off information ↗</a></article>
+              <article><h3>Luton</h3><p><strong>£9 for up to 12 minutes</strong>, then £1 per additional minute, with a 30-minute maximum stay. The Long Stay car park offers up to two hours free, followed by a shuttle bus to the terminal.</p><a href="https://www.london-luton.co.uk/to-and-from-lla/dropping-off" target="_blank" rel="noreferrer">Luton drop-off information ↗</a></article>
+              <article><h3>Manchester</h3><p><strong>£5.50 for 5 minutes, £6.50 for 10 minutes</strong> and £25 for up to 30 minutes at the terminal forecourts. Free drop-off is available at JetParks 1, with a free shuttle bus to the terminals.</p><a href="https://www.manchesterairport.co.uk/getting-to-and-from/pick-up-and-drop-off/" target="_blank" rel="noreferrer">Manchester drop-off information ↗</a></article>
+            </div>
+            <p className={styles.source}>A few things to remember: terminal drop-off zones are not the same as pick-up areas or short-stay car parks. Payment deadlines, maximum stays, exemptions and free alternatives vary. At barrier-free airports, cameras may record your number plate and payment may be due after you leave. Check the airport's own instructions, including any Blue Badge or accessibility arrangements, before travelling.</p>
+          </section>
+
           <section className={styles.section}>
             <div className={styles.sectionHeading}><p className={styles.eyebrow}>UK AIRPORT ESSENTIALS</p><h2>Check the details that can change.</h2></div>
             <div className={styles.resourceGrid}>
