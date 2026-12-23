@@ -29,6 +29,7 @@ const navigationGroups = [
       { label: 'Long-haul flight tips', href: '/travel-advice/long-haul-flight-tips/' },
       { label: 'Hand luggage guide', href: '/travel-advice/hand-luggage-guide/' },
       { label: 'How we find flights', href: '/travel-advice/how-we-find-flights/' },
+      { label: 'Airport travel tips', href: '/travel-advice/airport-travel-tips/' },
     ],
   },
   {
