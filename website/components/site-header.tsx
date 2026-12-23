@@ -30,6 +30,7 @@ const navigationGroups = [
       { label: 'Hand luggage guide', href: '/travel-advice/hand-luggage-guide/' },
       { label: 'How we find flights', href: '/travel-advice/how-we-find-flights/' },
       { label: 'Airport travel tips', href: '/travel-advice/airport-travel-tips/' },
+      { label: 'Airport lounges: access & costs', href: '/travel-advice/airport-lounges-guide/' },
     ],
   },
   {
