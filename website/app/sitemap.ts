@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         { url: `${baseUrl}/travel-planning`, changeFrequency: 'monthly', priority: 0.9 },
         { url: `${baseUrl}/travel-advice/how-we-find-flights`, changeFrequency: 'monthly', priority: 0.7 },
         { url: `${baseUrl}/travel-advice/airport-travel-tips`, changeFrequency: 'monthly', priority: 0.8 },
+        { url: `${baseUrl}/travel-advice/airport-lounges-guide`, changeFrequency: 'monthly', priority: 0.8 },
         { url: `${baseUrl}/travel-advice/hand-luggage-guide`, changeFrequency: 'monthly', priority: 0.8 },
         { url: `${baseUrl}/travel-advice/long-haul-flight-tips`, changeFrequency: 'monthly', priority: 0.8 },
         { url: `${baseUrl}/travel-advice/asia-visa-requirements`, changeFrequency: 'monthly', priority: 0.8 },
