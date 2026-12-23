@@ -73,7 +73,7 @@ export default function HandLuggageGuidePage() {
               <div>
                 <h2>Airport security and airline baggage allowances are not the same thing.</h2>
                 <p>Airport security decides which items can pass through the checkpoint. Your airline decides how many bags you can take on board, and their permitted dimensions and weight. A bag can meet security requirements but still be too large for your ticket.</p>
-                <p>For a smoother departure, check the airport rules for every leg of your journey and the baggage allowance shown on your airline booking.</p>
+                <p>For a smoother departure, check the airport rules for every leg of your journey and the baggage allowance shown on your airline booking. Our <Link href="/travel-advice/airport-travel-tips/">airport travel guide</Link> also covers arrival times, security preparation, airport drop-off charges and making connections less stressful.</p>
               </div>
             </section>
 
