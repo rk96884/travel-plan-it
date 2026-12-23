@@ -61,7 +61,7 @@ export default function AirportTravelTipsPage() {
             <p className={styles.lede}>Fifteen practical airport tips for UK travellers — from planning your arrival and getting through security to making connections and preparing for a long-haul flight.</p>
             <a className={styles.jump} href="#airport-tips">Explore the airport tips ↓</a>
           </div>
-          <figure className={styles.heroImage}><Image src="/images/travel-insurance-airport.webp" alt="Passenger looking across an airport terminal towards the departure gates" fill sizes="(max-width: 900px) 100vw, 43vw" priority /></figure>
+          <figure className={styles.heroImage}><Image src="/images/airport-travel-tips-hero.webp" alt="Passenger looking across an airport terminal towards the departure gates" fill sizes="(max-width: 900px) 100vw, 43vw" priority /></figure>
         </header>
 
         <div className={styles.article}>
